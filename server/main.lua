@@ -13,6 +13,7 @@ for i, key in ipairs(ArcadeOrder) do indexOf[key] = i end
 function W.bucket(key) return Room.bucket + indexOf[key] end
 
 -- safe, pop: popularity 0 to 100. cabs: { s = place in Slots, k = kind, p = price paid, b = broken }. scores: { c = citizen id, n = name, s = score }, best first.
+-- Not saved: open = { office = true, basement = true } while those doors are unlocked. After a restart, and for a new owner, they are locked.
 local function fresh()
     local d = { safe = 0, pop = Config.Popular.start + 0.0, floor = Room.floor, mural = Room.mural, cabs = {}, scores = {} }
     for _, kind in ipairs(Config.StartCabinets) do
@@ -139,6 +140,7 @@ function W.view(a, cid)
         toys[i] = t and t.item and { item = t.item, x = t.x, y = t.y } or false
     end
     return { key = a.key, role = W.role(a, cid), cabs = cabs, toys = toys, crowd = a.crowd, floor = a.d.floor, mural = a.d.mural,
+        doors = { office = a.open.office == true, basement = a.open.basement == true },
         prices = { claw = W.playPrice('claw'), strength = W.playPrice('strength'), love = W.playPrice('love'), fortune = W.playPrice('fortune') } }
 end
 function W.show(a)
@@ -197,7 +199,7 @@ function W.release(a)
     local old, d = a.owner, fresh()
     d.scores = a.d.scores
     if MySQL.update.await("UPDATE rsg_arcade SET owner = '', owner_name = '', price = 0, data = ? WHERE id = ? AND owner = ?", { json.encode(d), a.key, old }) ~= 1 then return false end
-    a.owner, a.ownerName, a.price, a.team, a.d = '', '', 0, {}, d
+    a.owner, a.ownerName, a.price, a.team, a.d, a.open = '', '', 0, {}, d, {}
     MySQL.update('DELETE FROM rsg_arcade_team WHERE arcade = ?', { a.key })
     MySQL.update('DELETE FROM rsg_arcade_log WHERE arcade = ?', { a.key })
     crowd(a)
@@ -281,7 +283,7 @@ MySQL.ready(function()
                 MySQL.query.await('INSERT IGNORE INTO rsg_arcade (id, data) VALUES (?, ?)', { key, r.data })
             end
             local good, data = pcall(json.decode, r.data or '')
-            local a = { key = key, owner = r.owner, ownerName = r.owner_name, price = r.price, team = {}, d = clean(good and data or nil), crowd = {}, toys = {}, use = {} }
+            local a = { key = key, owner = r.owner, ownerName = r.owner_name, price = r.price, team = {}, d = clean(good and data or nil), crowd = {}, toys = {}, use = {}, open = {} }
             W.fillToys(a, true)
             crowd(a)
             W.all[key] = a
@@ -336,9 +338,10 @@ if Config.TestCommand then
         if src ~= 0 and not IsPlayerAceAllowed(src, Config.Ace) then return W.notify(src, 'err_access', 'error') end
         if not W.ready then return end
         local what, n = args[1], tonumber(args[2])
-        if what ~= 'toys' and what ~= 'break' and what ~= 'popular' and what ~= 'release' then return src == 0 and print('arcade [toys | break | popular <0-100> | release] <' .. table.concat(ArcadeOrder, ' | ') .. '>') or W.notify(src, 'err_usage', 'info') end
+        if what ~= 'toys' and what ~= 'break' and what ~= 'popular' and what ~= 'release' and what ~= 'doors' then return src == 0 and print('arcade [toys | break | popular <0-100> | release | doors] <' .. table.concat(ArcadeOrder, ' | ') .. '>') or W.notify(src, 'err_usage', 'info') end
         local a = where(src, args[#args])
         if not a then return src == 0 and print('Which arcade? ' .. table.concat(ArcadeOrder, ', ')) or W.notify(src, 'err_where', 'warn') end
+        if what == 'doors' then return src ~= 0 and TriggerClientEvent('rsg-arcade:client:doors', src) end -- prints in the F8 console
         if what == 'release' then W.release(a)
         elseif what == 'toys' then W.fillToys(a, true, true)
         elseif what == 'break' then W.breakOne(a)

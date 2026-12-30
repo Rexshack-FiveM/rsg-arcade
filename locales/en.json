@@ -26,7 +26,7 @@
   "err_sold": "Somebody else has this arcade already.",
   "err_taken": "Somebody is playing here. Wait a moment.",
   "err_team": "Your team is full.",
-  "err_usage": "Use: toys, break, popular or release.",
+  "err_usage": "Use: toys, break, doors, popular or release.",
   "err_wait": "One moment, please.",
   "err_where": "Do this in an arcade or at its door.",
   "fired": "You no longer work at %s.",
@@ -166,5 +166,13 @@
   "ui_team_help": "They can repair cabinets and see the books. New people have to be in the arcade or at the door.",
   "ui_withdraw": "Take out",
   "welcome": "Welcome to %s.",
-  "withdrawn": "$%s went to your bank account."
+  "withdrawn": "$%s went to your bank account.",
+  "err_locked": "The door is locked. Only the owner can open it.",
+  "door_open": "You unlocked the door.",
+  "door_shut": "You locked the door.",
+  "door_out": "The door is open for a moment.",
+  "target_door_unlock": "Unlock the door",
+  "target_door_lock": "Lock the door",
+  "target_door_out": "Open the door",
+  "target_door_locked": "Locked"
 }

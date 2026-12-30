@@ -26,7 +26,7 @@
   "err_sold": "Iemand anders heeft deze speelhal al.",
   "err_taken": "Hier speelt iemand. Wacht even.",
   "err_team": "Je team is vol.",
-  "err_usage": "Gebruik: toys, break, popular of release.",
+  "err_usage": "Gebruik: toys, break, doors, popular of release.",
   "err_wait": "Een moment, alsjeblieft.",
   "err_where": "Doe dit in een speelhal of bij de deur ervan.",
   "fired": "Je werkt niet meer bij %s.",
@@ -166,5 +166,13 @@
   "ui_team_help": "Zij kunnen kasten repareren en de boeken inzien. Nieuwe mensen moeten in de speelhal of bij de deur zijn.",
   "ui_withdraw": "Eruit halen",
   "welcome": "Welkom bij %s.",
-  "withdrawn": "$%s staat op je bankrekening."
+  "withdrawn": "$%s staat op je bankrekening.",
+  "err_locked": "De deur is op slot. Alleen de eigenaar kan hem openen.",
+  "door_open": "Je hebt de deur van het slot gedaan.",
+  "door_shut": "Je hebt de deur op slot gedaan.",
+  "door_out": "De deur is even open.",
+  "target_door_unlock": "Deur van het slot doen",
+  "target_door_lock": "Deur op slot doen",
+  "target_door_out": "Deur openen",
+  "target_door_locked": "Op slot"
 }

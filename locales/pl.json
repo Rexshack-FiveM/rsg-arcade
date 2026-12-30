@@ -26,7 +26,7 @@
   "err_sold": "Ten salon należy już do kogoś innego.",
   "err_taken": "Ktoś tu gra. Poczekaj chwilę.",
   "err_team": "Twój zespół jest pełny.",
-  "err_usage": "Użyj: toys, break, popular albo release.",
+  "err_usage": "Użyj: toys, break, doors, popular albo release.",
   "err_wait": "Chwileczkę.",
   "err_where": "Zrób to w salonie gier albo przy jego drzwiach.",
   "fired": "Nie pracujesz już w %s.",
@@ -166,5 +166,13 @@
   "ui_team_help": "Mogą naprawiać automaty i widzieć księgi. Nowe osoby muszą być w salonie albo przy drzwiach.",
   "ui_withdraw": "Wyjmij",
   "welcome": "Witamy w %s.",
-  "withdrawn": "$%s trafiło na twoje konto bankowe."
+  "withdrawn": "$%s trafiło na twoje konto bankowe.",
+  "err_locked": "Drzwi są zamknięte na klucz. Otworzyć może je tylko właściciel.",
+  "door_open": "Drzwi zostały otwarte kluczem.",
+  "door_shut": "Drzwi zostały zamknięte na klucz.",
+  "door_out": "Drzwi są przez chwilę otwarte.",
+  "target_door_unlock": "Otwórz drzwi kluczem",
+  "target_door_lock": "Zamknij drzwi na klucz",
+  "target_door_out": "Otwórz drzwi",
+  "target_door_locked": "Zamknięte na klucz"
 }

@@ -26,7 +26,7 @@
   "err_sold": "このゲームセンターはすでに他の人のものです。",
   "err_taken": "誰かが遊んでいます。少し待ってください。",
   "err_team": "チームは満員です。",
-  "err_usage": "使い方:toys、break、popular、release。",
+  "err_usage": "使い方:toys、break、doors、popular、release。",
   "err_wait": "少々お待ちください。",
   "err_where": "ゲームセンターの中か入口で行ってください。",
   "fired": "あなたはもう%sで働いていません。",
@@ -166,5 +166,13 @@
   "ui_team_help": "筐体の修理と帳簿の閲覧ができます。新しい人はゲームセンターの中か入口にいる必要があります。",
   "ui_withdraw": "引き出す",
   "welcome": "%sへようこそ。",
-  "withdrawn": "$%sが銀行口座に入りました。"
+  "withdrawn": "$%sが銀行口座に入りました。",
+  "err_locked": "ドアには鍵がかかっている。開けられるのはオーナーだけだ。",
+  "door_open": "ドアの鍵を開けた。",
+  "door_shut": "ドアに鍵をかけた。",
+  "door_out": "ドアは少しの間だけ開いている。",
+  "target_door_unlock": "ドアの鍵を開ける",
+  "target_door_lock": "ドアに鍵をかける",
+  "target_door_out": "ドアを開ける",
+  "target_door_locked": "施錠中"
 }

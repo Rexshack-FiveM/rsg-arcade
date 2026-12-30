@@ -26,7 +26,7 @@
   "err_sold": "Este fliperama já é de outra pessoa.",
   "err_taken": "Alguém está jogando aqui. Espere um momento.",
   "err_team": "Sua equipe está completa.",
-  "err_usage": "Use: toys, break, popular ou release.",
+  "err_usage": "Use: toys, break, doors, popular ou release.",
   "err_wait": "Um momento, por favor.",
   "err_where": "Faça isso em um fliperama ou na porta dele.",
   "fired": "Você não trabalha mais em %s.",
@@ -166,5 +166,13 @@
   "ui_team_help": "Eles podem consertar máquinas e ver as contas. Pessoas novas precisam estar no fliperama ou na porta.",
   "ui_withdraw": "Retirar",
   "welcome": "Boas-vindas a %s.",
-  "withdrawn": "$%s foram para a sua conta bancária."
+  "withdrawn": "$%s foram para a sua conta bancária.",
+  "err_locked": "A porta está trancada. Só o dono pode abri-la.",
+  "door_open": "Você destrancou a porta.",
+  "door_shut": "Você trancou a porta.",
+  "door_out": "A porta está aberta por um momento.",
+  "target_door_unlock": "Destrancar a porta",
+  "target_door_lock": "Trancar a porta",
+  "target_door_out": "Abrir a porta",
+  "target_door_locked": "Trancada"
 }

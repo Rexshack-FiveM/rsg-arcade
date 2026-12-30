@@ -11,6 +11,7 @@ Config.SellBack = 0.5        -- part of the price somebody gets back for an arca
 Config.MaxTeam = 8           -- workers the owner can hire
 Config.BlockedJobs = { 'police', 'ambulance' } -- whoever is working one of these cannot buy an arcade or work in it. Everybody can play
 Config.LeaveCommand = 'arcadeleave' -- walks out of the arcade when the door does not work (false for none)
+Config.DoorSeconds = 8        -- the office and basement doors: whoever is not the owner but is behind one can open it for so long, to get out
 Config.DecorPrice = 5000     -- another floor or another wall painting
 
 -- Cabinets the owner can buy. They stand in the room and visitors who come by themselves play them; players cannot play their screens.
@@ -78,6 +79,7 @@ Config.TestCommand = 'arcade' -- staff: toys, break, popular or release (false f
 
 -- Discord (channel arcade of rsg-core)
 Config.LogOwner = true       -- buying, selling, cabinets, decoration and team
+Config.LogDoors = true       -- the owner locks or unlocks the office or the basement
 Config.LogMoney = true       -- the safe
 Config.LogRare = true        -- rare plushies
 Config.LogRecords = true     -- a new best score at the strength test

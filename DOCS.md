@@ -1,6 +1,6 @@
 # rsg-arcade: documentation
 
-Version 1.0.4. The doors, the room, the cabinet places and the machines come from the game's scripts (`am_mp_arcade.c`, `am_mp_arc_cab_manager.c` and the scripts of the machines). Prices and income are made for this framework, not the game's. The server decides about money, prizes, popularity and places; the client shows them.
+Version 1.1.1. The doors, the room, the cabinet places and the machines come from the game's scripts (`am_mp_arcade.c`, `am_mp_arc_cab_manager.c` and the scripts of the machines). Prices and income are made for this framework, not the game's. The server decides about money, prizes, popularity and places; the client shows them.
 
 ## Files
 | File | What it does |
@@ -31,7 +31,7 @@ Prices, `busy` and door places of the arcades are in `shared/places.lua`.
 - The server chooses which plushie hangs where, measures the grab and draws the luck. Whoever has no room for a plushie is told before they pay.
 - The score of the strength test comes from the player's own game, so it gives no prize and no money, only a name on the board.
 - Popularity counts one paid game for each player every 60 seconds.
-- All arcades use one room, each in a world of its own. It is no place to hide: everybody can go in.
+- All arcades use one room, each in a world of its own. Everybody can go in, but not into the office and the basement (see 1.1.0).
 - Cuffed or jailed players cannot go in or out by script.
 - When the owner's character is deleted, the arcade is for sale again.
 - Other players see that a plushie is gone, but not the claw moving.
@@ -49,10 +49,10 @@ Prices, `busy` and door places of the arcades are in `shared/places.lua`.
 `exports['rsg-arcade']:GetOwner(key)`: citizen ID or nil. `GetRole(src, key)`: `owner`, `team` or nil. `GetTaken()` and `TakeBack(key, owner)`: for rsg-admin.
 
 ## Commands
-`/arcadeleave`, `/arcade toys | break | popular <0-100> | release` (`rsg.admin`; from the server console the key of the arcade comes last).
+`/arcadeleave`, `/arcade toys | break | popular <0-100> | release | doors` (`rsg.admin`; from the server console the key of the arcade comes last).
 
 ## Discord log
-Channel `arcade`: `set rsg_webhook_arcade "..."`. Events: `bought`, `sold`, `released`, `cabinet`, `removed`, `decor`, `hire`, `fire`, `withdraw`, `plushie` (rare ones), `record`, `admin`. Switches: `Config.LogOwner`, `LogMoney`, `LogRare`, `LogRecords`, `LogAdmin`.
+Channel `arcade`: `set rsg_webhook_arcade "..."`. Events: `bought`, `sold`, `released`, `cabinet`, `removed`, `decor`, `hire`, `fire`, `withdraw`, `plushie` (rare ones), `record`, `door`, `admin`. Switches: `Config.LogOwner`, `LogDoors`, `LogMoney`, `LogRare`, `LogRecords`, `LogAdmin`.
 
 ## To check in game
 Tested outside the game only. Look at:
@@ -78,6 +78,19 @@ Players come in at the right place in the room, and the way out is there too (`R
 
 ## 1.0.4: name
 The arcade in Davis is called Warehouse Arcade (it was Warehouse, its name in the game).
+
+## 1.1.0: the doors of the office and the basement
+The manager's office and the secret door to the basement are locked, and only the owner of the arcade can unlock them and lock them again, with the target on the door. Everybody in that arcade then sees the door locked or unlocked. Workers cannot open them, and in an arcade nobody owns they stay locked. Whoever is behind a locked door can open it for 8 seconds to get out (`Config.DoorSeconds`). After a restart the doors are locked. The way into the arcade stays open to everybody.
+
+- The state is kept on the server for each arcade, because all six use the same room. rsg-doorlock knows one state for each door and is not used here.
+- The secret door is the game's own (`ch_prop_arcade_fortune_door_01a`), at the game's place. Players who are not in an arcade never see it.
+- The office door is part of the room; the script looks for it at its place (`Doors.office` in `shared/places.lua`). When it finds none, whoever walks into a locked office is put back outside, and the owner locks and unlocks at the laptop on the desk.
+- `/arcade doors` (staff, inside an arcade) prints in the F8 console which doors were found, where they are and whether they are locked.
+- Discord event: `door` (`Config.LogDoors`).
+- To check in game: that the office door opens and stays shut when locked, which way the secret door opens, and where you aim at it (`Doors.basement.middle`).
+
+## 1.1.1: the office door
+The lock is on the manager's office only. Before, the door from the arcade to the corridor with the toilet was locked as well, and the spot to unlock them was between the two, where nobody could reach it.
 
 ## Support
 - https://buymeacoffee.com/rexshack

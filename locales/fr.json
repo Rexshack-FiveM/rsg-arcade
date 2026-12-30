@@ -26,7 +26,7 @@
   "err_sold": "Cette salle appartient déjà à quelqu'un d'autre.",
   "err_taken": "Quelqu'un joue ici. Attends un moment.",
   "err_team": "Ton équipe est au complet.",
-  "err_usage": "Utilise : toys, break, popular ou release.",
+  "err_usage": "Utilise : toys, break, doors, popular ou release.",
   "err_wait": "Un instant, s'il te plaît.",
   "err_where": "Fais cela dans une salle d'arcade ou à sa porte.",
   "fired": "Tu ne travailles plus à %s.",
@@ -166,5 +166,13 @@
   "ui_team_help": "Ils peuvent réparer les bornes et voir les comptes. Les nouveaux doivent être dans la salle ou à la porte.",
   "ui_withdraw": "Retirer",
   "welcome": "Bienvenue à %s.",
-  "withdrawn": "$%s ont été versés sur ton compte en banque."
+  "withdrawn": "$%s ont été versés sur ton compte en banque.",
+  "err_locked": "La porte est fermée à clé. Seul le propriétaire peut l'ouvrir.",
+  "door_open": "Tu as déverrouillé la porte.",
+  "door_shut": "Tu as fermé la porte à clé.",
+  "door_out": "La porte est ouverte un instant.",
+  "target_door_unlock": "Déverrouiller la porte",
+  "target_door_lock": "Fermer la porte à clé",
+  "target_door_out": "Ouvrir la porte",
+  "target_door_locked": "Fermée à clé"
 }

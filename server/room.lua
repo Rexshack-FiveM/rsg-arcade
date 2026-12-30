@@ -58,6 +58,50 @@ if Config.LeaveCommand then
     end, false)
 end
 
+---------------------------------------------------------------- the office and the basement: only the owner opens them
+local function free(a) -- nobody stands in the secret door
+    for src, at in pairs(inside) do
+        local pos = at.key == a.key and W.posOf(src)
+        if pos and #(pos.xy - Doors.basement.at.xy) < 1.6 then return false end
+    end
+    return true
+end
+-- Whoever is behind a locked door can open it for a moment, so nobody is ever shut in.
+local function letOut(a, which)
+    local open = a.open -- a new table when the arcade gets another owner
+    open[which] = true
+    local mark = {}
+    open[which .. 'Shuts'] = mark
+    W.show(a)
+    CreateThread(function()
+        Wait(Config.DoorSeconds * 1000)
+        for _ = 1, 30 do
+            if which ~= 'basement' or free(a) then break end
+            Wait(1000)
+        end
+        if a.open ~= open or open[which .. 'Shuts'] ~= mark then return end -- the owner did something meanwhile
+        open[which], open[which .. 'Shuts'] = nil, nil
+        W.show(a)
+    end)
+end
+W.on('door', function(src, which, want)
+    local cid, err = W.who(src)
+    if not cid then return fail(err) end
+    local at = inside[src]
+    local a, pos = at and W.all[at.key], W.posOf(src)
+    if not a or not pos or (which ~= 'office' and which ~= 'basement') or type(want) ~= 'boolean' then return fail('err_generic') end
+    if not W.near(src, Doors[which].at, which == 'office' and 6.0 or 4.5) then return fail('err_far') end
+    if W.role(a, cid) ~= 'owner' then
+        if not want or not Behind[which](pos) then return fail('err_locked') end
+        if not a.open[which] then letOut(a, which) end
+        return { ok = true, msg = 'door_out' }
+    end
+    a.open[which], a.open[which .. 'Shuts'] = want or nil, nil
+    W.show(a)
+    W.log(Config.LogDoors, 'door', src, want and 'Door unlocked' or 'Door locked', 'info', { { name = 'Arcade', value = Arcades[a.key].label }, { name = 'Door', value = which } })
+    return { ok = true, msg = want and 'door_open' or 'door_shut' }
+end)
+
 AddEventHandler('onResourceStop', function(res)
     if res ~= GetCurrentResourceName() then return end
     for src, at in pairs(inside) do grace(src) restore(src, at.key) end -- the client puts itself outside when its half stops

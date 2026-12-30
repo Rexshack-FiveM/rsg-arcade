@@ -66,3 +66,19 @@ function OffsetFrom(at, o)
     local c, s = math.cos(r), math.sin(r)
     return vector3(at.x + o.x * c - o.y * s, at.y + o.x * s + o.y * c, at.z + o.z)
 end
+
+-- The doors inside that only the owner opens. The place and the turn of the secret door are the game's own. The office door was found in game with /arcade doors.
+-- From the arcade a door (the same kind, at 2721.15, -378.84) goes to the corridor with the toilet; that one is for everybody. The office door is at the other end.
+Doors = {
+    basement = { model = 'ch_prop_arcade_fortune_door_01a', at = vector3(2727.911, -371.9659, -48.3982), shut = 0.0, open = 90.0, middle = vector3(-0.6, -0.2, 1.1) }, -- middle (estimate): where it is aimed at
+    office = {
+        at = vector3(2724.82, -373.71, -48.4), reach = 0.7,                                       -- the hinge; a door so close to it is the one
+        desk = vector3(2726.5, -376.4, -47.4),                                                    -- the laptop: the lock is here when no door is found
+        never = { 'toilet', 'safe', 'fortune' },
+        models = { 'ch_prop_ch_corridor_door_flat', 'ch_prop_ch_corridor_door_beam', 'ch_prop_ch_corridor_door_derelict' }, -- names in case the game does not tell them
+    },
+}
+-- Is somebody at pos (a player's own coordinates) behind that door? Whoever is can always get out. The basement is reached through the office; the toilet is beside it (up to x 2725.3, y -375.3).
+Behind = {}
+function Behind.basement(pos) return pos.z < -51.0 or pos.y > -371.9 and pos.x < 2730.4 and (pos.x > 2724.9 or pos.z < -49.3) end
+function Behind.office(pos) return Behind.basement(pos) or pos.z > -47.8 and pos.x > 2724.9 and pos.x < 2729.8 and pos.y > -379.3 and (pos.y > -375.3 or pos.x > 2725.6) end

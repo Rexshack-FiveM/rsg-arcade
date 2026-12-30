@@ -26,7 +26,7 @@
   "err_sold": "Sala aceasta este deja a altcuiva.",
   "err_taken": "Cineva joacă aici. Așteaptă puțin.",
   "err_team": "Echipa ta este completă.",
-  "err_usage": "Folosește: toys, break, popular sau release.",
+  "err_usage": "Folosește: toys, break, doors, popular sau release.",
   "err_wait": "Un moment, te rog.",
   "err_where": "Fă asta într-o sală de jocuri sau la ușa ei.",
   "fired": "Nu mai lucrezi la %s.",
@@ -166,5 +166,13 @@
   "ui_team_help": "Pot repara aparate și pot vedea registrele. Oamenii noi trebuie să fie în sală sau la ușă.",
   "ui_withdraw": "Scoate",
   "welcome": "Bun venit la %s.",
-  "withdrawn": "$%s au ajuns în contul tău bancar."
+  "withdrawn": "$%s au ajuns în contul tău bancar.",
+  "err_locked": "Ușa este încuiată. Doar proprietarul o poate deschide.",
+  "door_open": "Ai descuiat ușa.",
+  "door_shut": "Ai încuiat ușa.",
+  "door_out": "Ușa este deschisă pentru o clipă.",
+  "target_door_unlock": "Descuie ușa",
+  "target_door_lock": "Încuie ușa",
+  "target_door_out": "Deschide ușa",
+  "target_door_locked": "Încuiată"
 }

@@ -26,7 +26,7 @@
   "err_sold": "Diese Spielhalle gehört schon jemand anderem.",
   "err_taken": "Hier spielt gerade jemand. Warte einen Moment.",
   "err_team": "Dein Team ist voll.",
-  "err_usage": "Benutze: toys, break, popular oder release.",
+  "err_usage": "Benutze: toys, break, doors, popular oder release.",
   "err_wait": "Einen Moment, bitte.",
   "err_where": "Das geht nur in einer Spielhalle oder an ihrer Tür.",
   "fired": "Du arbeitest nicht mehr bei %s.",
@@ -166,5 +166,13 @@
   "ui_team_help": "Sie können Automaten reparieren und die Bücher sehen. Neue Leute müssen in der Spielhalle oder an der Tür sein.",
   "ui_withdraw": "Herausnehmen",
   "welcome": "Willkommen bei %s.",
-  "withdrawn": "$%s sind auf deinem Bankkonto."
+  "withdrawn": "$%s sind auf deinem Bankkonto.",
+  "err_locked": "Die Tür ist abgeschlossen. Nur der Besitzer kann sie öffnen.",
+  "door_open": "Du hast die Tür aufgeschlossen.",
+  "door_shut": "Du hast die Tür abgeschlossen.",
+  "door_out": "Die Tür ist kurz offen.",
+  "target_door_unlock": "Tür aufschließen",
+  "target_door_lock": "Tür abschließen",
+  "target_door_out": "Tür öffnen",
+  "target_door_locked": "Abgeschlossen"
 }

@@ -26,7 +26,7 @@
   "err_sold": "Este salón ya es de otra persona.",
   "err_taken": "Alguien está jugando aquí. Espera un momento.",
   "err_team": "Tu equipo está completo.",
-  "err_usage": "Usa: toys, break, popular o release.",
+  "err_usage": "Usa: toys, break, doors, popular o release.",
   "err_wait": "Un momento, por favor.",
   "err_where": "Hazlo en un salón recreativo o en su puerta.",
   "fired": "Ya no trabajas en %s.",
@@ -166,5 +166,13 @@
   "ui_team_help": "Pueden reparar máquinas y ver las cuentas. La gente nueva tiene que estar en el salón o en la puerta.",
   "ui_withdraw": "Retirar",
   "welcome": "Te damos la bienvenida a %s.",
-  "withdrawn": "$%s han llegado a tu cuenta bancaria."
+  "withdrawn": "$%s han llegado a tu cuenta bancaria.",
+  "err_locked": "La puerta está cerrada con llave. Solo el dueño puede abrirla.",
+  "door_open": "Has abierto la cerradura.",
+  "door_shut": "Has cerrado la puerta con llave.",
+  "door_out": "La puerta está abierta un momento.",
+  "target_door_unlock": "Quitar la llave a la puerta",
+  "target_door_lock": "Cerrar la puerta con llave",
+  "target_door_out": "Abrir la puerta",
+  "target_door_locked": "Cerrada con llave"
 }

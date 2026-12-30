@@ -85,7 +85,7 @@ W.on('buy', function(src, key, shown)
         core:PayCharacter(cid, 'bank', price, 'refund:arcade')
         return fail('err_generic')
     end
-    a.owner, a.ownerName, a.price, a.team, a.d = cid, name, price, {}, d
+    a.owner, a.ownerName, a.price, a.team, a.d, a.open = cid, name, price, {}, d, {}
     Economy.Collect(price, 'sales tax: arcade')
     W.note(a, name, 'bought', price)
     W.log(Config.LogOwner, 'bought', src, 'Arcade bought', 'alert', { { name = 'Arcade', value = Arcades[a.key].label }, { name = 'Price', value = '$' .. price } })

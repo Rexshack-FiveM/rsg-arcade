@@ -151,6 +151,7 @@ function C.machine(what) return machines[what] end
 RegisterNetEvent('rsg-arcade:client:state', function(s)
     if not C.inside then return end
     C.state = s
+    C.syncDoors()
     sync()
 end)
 
@@ -160,6 +161,7 @@ local function clearRoom()
     for _, m in pairs(machines) do remove(m) end
     for _, t in pairs(toys) do remove(t.obj) end
     remove(host)
+    C.dropDoors()
     cabs, people, machines, toys, host = {}, {}, {}, {}, nil
 end
 
@@ -168,6 +170,7 @@ local function build()
     if host then TaskStartScenarioInPlace(host, 'WORLD_HUMAN_STAND_MOBILE', 0, true) end
     for what, m in pairs(Machines) do if built then machines[what] = C.prop(m.model, m.at, m.at.w) end end
     if built then C.buildClaw() end
+    if built then C.buildDoors() end
     sync()
 end
 local function here() return C.inside end

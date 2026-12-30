@@ -55,6 +55,12 @@ Players come in at the right place in the room, and the way out is there too (`R
 ## 1.0.4: name
 The arcade in Davis is called Warehouse Arcade (it was Warehouse, its name in the game).
 
+## 1.1.0: the doors of the office and the basement
+The manager's office and the secret door to the basement are locked, and only the owner of the arcade can unlock them and lock them again, with the target on the door. Everybody in that arcade then sees the door locked or unlocked. Workers cannot open them, and in an arcade nobody owns they stay locked. Whoever is behind a locked door can open it for 8 seconds to get out (`Config.DoorSeconds`). After a restart the doors are locked. The way into the arcade stays open to everybody.
+
+## 1.1.1: the office door
+The lock is on the manager's office only. Before, the door from the arcade to the corridor with the toilet was locked as well, and the spot to unlock them was between the two, where nobody could reach it.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
