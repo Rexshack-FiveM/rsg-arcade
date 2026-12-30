@@ -54,15 +54,59 @@ local function person(models, at, first)
     return ped
 end
 function C.female(ped) return not IsPedMale(ped) end
+-- On a car or a motorcycle of a racing cabinet, left or right. The animation starts from the cabinet, so it says where the visitor is.
+local function sit(ped, slot, seat)
+    local at = Slots[slot].at
+    local dict = seat.dict:format(C.female(ped) and 'female' or 'male')
+    if not C.dict(dict) or GetAnimDuration(dict, 'idle') <= 0.0 then return false end
+    local from = OffsetFrom(at, vector3(slot % 2 == 0 and seat.right or 0.0, 0.0, 0.0))
+    local pos = GetAnimInitialOffsetPosition(dict, 'idle', from.x, from.y, from.z, 0.0, 0.0, at.w, 0.0, 2)
+    local rot = GetAnimInitialOffsetRotation(dict, 'idle', from.x, from.y, from.z, 0.0, 0.0, at.w, 0.0, 2)
+    if #(pos - at.xyz) > 3.0 then return false end
+    SetEntityCollision(ped, false, false)
+    SetEntityCoordsNoOffset(ped, pos.x, pos.y, pos.z, false, false, false)
+    SetEntityHeading(ped, rot.z)
+    TaskPlayAnim(ped, dict, 'idle', 8.0, 8.0, -1, 1, 0.0, false, false, false)
+    return true
+end
+local function partsOf(kind, slot)
+    local models = Config.Cabinets[kind].models
+    local model = models[(slot - 1) % #models + 1]
+    return model, CabinetParts[model]
+end
 local function visitor(slot)
     local s = Slots[slot]
     local at = OffsetFrom(s.at, vector3(0.0, s.big and -1.3 or -0.8, 0.0))
     local ped = person(VisitorModels, vector4(at.x, at.y, at.z, s.at.w), slot)
     if not ped then return nil end
+    local _, parts = partsOf(cabs[slot].kind, slot)
+    if parts and parts.seat and sit(ped, slot, parts.seat) then return ped end
     local dict = ('anim_heist@arcade@shared@%s@left@'):format(C.female(ped) and 'female' or 'male')
     if not s.big and C.dict(dict) then TaskPlayAnim(ped, dict, slot % 2 == 0 and 'playidle' or 'playidle_v2', 4.0, 4.0, -1, 1, 0.0, false, false, false)
     else TaskStartScenarioInPlace(ped, 'WORLD_HUMAN_HANG_OUT_STREET', 0, true) end
     return ped
+end
+
+local function takeAway(c)
+    remove(c.obj)
+    for _, obj in ipairs(c.parts) do remove(obj) end
+end
+-- A cabinet with what belongs on it: cars, motorcycles, guns.
+local function cabinet(kind, slot)
+    local model, parts = partsOf(kind, slot)
+    local at = Slots[slot].at
+    local c = { kind = kind, obj = C.prop(model, at, at.w), parts = {} }
+    for _, p in ipairs(parts or {}) do
+        local obj = built and C.prop(p.model, OffsetFrom(at, p.at), at.w)
+        if obj then
+            c.parts[#c.parts + 1] = obj
+            if p.pitch then SetEntityRotation(obj, p.pitch, 0.0, at.w, 2, true) end
+            if p.tint then SetObjectTextureVariation(obj, p.tint) end
+            SetEntityInvincible(obj, true)
+        end
+    end
+    if built then return c end
+    takeAway(c) -- the player left meanwhile
 end
 
 -- The room has one look for everybody on this game, so it is changed when somebody comes in and put back when they leave.
@@ -119,15 +163,16 @@ local function sync()
         for _, c in ipairs(s.cabs) do want[c.s] = c.k end
         for slot, c in pairs(cabs) do
             if want[slot] ~= c.kind then
-                remove(c.obj)
-                cabs[slot] = nil
+                takeAway(c)
+                remove(people[slot])
+                cabs[slot], people[slot] = nil, nil
                 C.removeSpot('cab_' .. slot)
             end
         end
         for slot, kind in pairs(want) do
             if built and not cabs[slot] then
-                local models = Config.Cabinets[kind].models
-                cabs[slot] = { kind = kind, obj = C.prop(models[(slot - 1) % #models + 1], Slots[slot].at, Slots[slot].at.w) }
+                cabs[slot] = cabinet(kind, slot)
+                if not cabs[slot] then break end
                 C.addSpot('cab_' .. slot, { pos = Slots[slot].at.xyz + vector3(0.0, 0.0, 1.0), radius = 0.7, dist = Config.Reach, options = {
                     { name = 'repair', label = 'target_repair', icon = 'fa-solid fa-screwdriver-wrench', can = function() return C.inside and C.state.role ~= nil and broken(slot) end, act = function() repair(slot) end } } })
             end
@@ -156,7 +201,7 @@ RegisterNetEvent('rsg-arcade:client:state', function(s)
 end)
 
 local function clearRoom()
-    for slot, c in pairs(cabs) do remove(c.obj) C.removeSpot('cab_' .. slot) end
+    for slot, c in pairs(cabs) do takeAway(c) C.removeSpot('cab_' .. slot) end
     for _, ped in pairs(people) do remove(ped) end
     for _, m in pairs(machines) do remove(m) end
     for _, t in pairs(toys) do remove(t.obj) end

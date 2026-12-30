@@ -57,6 +57,20 @@ Slots = {
     { big = true, at = vector4(2730.444, -377.6, -50.0, 90.0) },
 }
 
+-- What the game puts on the wide cabinets as separate objects, by the model of the cabinet: at (to the side, forward, up), pitch, tint. All from am_mp_arc_cab_manager.c.
+-- seat: the animations of somebody who sits there; right is how far to the side the second seat is.
+local function pair(left, right, x, y, z, pitch) return { { model = left, at = vector3(-x, y, z), pitch = pitch, tint = 0 }, { model = right, at = vector3(x, y, z), pitch = pitch, tint = 1 } } end
+CabinetParts = {
+    ch_prop_arcade_race_01a = pair('ch_prop_arcade_race_car_01a', 'ch_prop_arcade_race_car_01b', 0.667, -0.179, 0.266),
+    ch_prop_arcade_race_01b = pair('ch_prop_arcade_race_truck_01a', 'ch_prop_arcade_race_truck_01b', 0.667, -0.179, 0.266),
+    ch_prop_arcade_race_02a = pair('ch_prop_arcade_race_bike_02a', 'ch_prop_arcade_race_bike_02a', 0.621, -0.064, 0.168),
+    ch_prop_arcade_gun_01a = pair('ch_prop_arcade_wpngun_01a', 'ch_prop_arcade_wpngun_01a', 0.498, 0.13, 0.786, -75.0),
+}
+CabinetParts.ch_prop_arcade_gun_01a[3] = { model = 'ch_prop_arcade_gun_bird_01a', at = vector3(0.0, 0.0, 0.0) }
+CabinetParts.ch_prop_arcade_race_01a.seat = { dict = 'anim_heist@arcade@driving@car@%s@', right = 1.34 }
+CabinetParts.ch_prop_arcade_race_01b.seat = CabinetParts.ch_prop_arcade_race_01a.seat
+CabinetParts.ch_prop_arcade_race_02a.seat = { dict = 'anim_heist@arcade@driving@bike@%s@', right = 1.242 }
+
 -- People who come to play. Each place gets another one.
 VisitorModels = { 'a_m_y_hipster_01', 'a_f_y_hipster_02', 'a_m_y_skater_01', 'a_f_y_skater_01', 'a_m_y_stwhi_02', 'a_f_y_hipster_04', 'a_m_y_skater_02', 'a_m_y_beachvesp_01' }
 

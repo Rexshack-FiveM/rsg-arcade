@@ -70,6 +70,9 @@ The plushie in the hands is the right way up.
 ## 1.2.2: height
 The plushie sits 12 cm higher, with its middle between the hands.
 
+## 1.2.3: the racing cabinets are complete
+The Race and Chase cabinets have their cars, trucks and motorcycles, and Badlands Revenge II has its two guns. The game has these as separate objects, and they were missing. Visitors now sit on the racing cabinets instead of standing behind them.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
