@@ -15,22 +15,53 @@ local function sound(what, name, set)
     local at = Machines[what].at
     PlaySoundFromCoord(-1, name, at.x, at.y, at.z + 1.3, set, false, 0, false)
 end
--- An animation of the game made for a machine: it starts at the machine itself. Without it the player just stands there.
+-- An animation of the game made for a machine. It is played as a scene whose middle is the machine, as in the game's own script: the animation itself
+-- holds how far from the machine the player stands. Without it the player just stands there.
+local scene
 local function anim(what, dict, clip, loop)
     local ped, at = PlayerPedId(), Machines[what].at
     if not C.dict(dict) or GetAnimDuration(dict, clip) <= 0.0 then return 0 end
-    TaskPlayAnimAdvanced(ped, dict, clip, at.x, at.y, at.z, 0.0, 0.0, at.w, 4.0, 4.0, -1, loop and 1 or 2, 0.0, 2, 1)
+    local old = scene
+    scene = NetworkCreateSynchronisedScene(at.x, at.y, at.z, 0.0, 0.0, at.w, 2, not loop, loop, 1.0, 0.0, 1.0)
+    NetworkAddPedToSynchronisedScene(ped, scene, dict, clip, 4.0, -4.0, 5, 0, 1000.0, 0)
+    NetworkStartSynchronisedScene(scene)
+    if old then NetworkStopSynchronisedScene(old) end
     return math.floor(GetAnimDuration(dict, clip) * 1000)
 end
 local function sex() return C.female(PlayerPedId()) and 'female' or 'male' end
+local function dictOf(what, side)
+    if what == 'claw' then return ('anim_heist@arcade@claw@%s@'):format(sex()), 'idle_to_game' end
+    if what == 'strength' then return ('anim_heist@arcade@strength@%s@'):format(sex()), 'stage_1_loop' end
+    if what == 'love' then return ('anim_heist@arcade@love@%s@%s@'):format(sex(), side == 1 and 'left' or 'right'), 'idle' end
+    if what == 'fortune' then return ('anim_heist@arcade@fortune@%s@'):format(sex()), 'start_game' end
+end
+function C.clawAnim(clip, loop) return anim('claw', (dictOf('claw')), clip, loop) end
+-- Walks to the place where the first animation begins, or to the place of shared/places.lua when there is none.
 local function stand(what, side)
     local m, ped = Machines[what], PlayerPedId()
-    local at = OffsetFrom(m.at, m.stand[side or 1])
-    TaskGoStraightToCoord(ped, at.x, at.y, at.z + 1.0, 1.0, 2500, (m.at.w % 360) + 0.0, 0.1)
+    local at, turn = OffsetFrom(m.at, m.stand[side or 1]), m.at.w
+    local dict, clip = dictOf(what, side or 1)
+    if dict and C.dict(dict) and GetAnimDuration(dict, clip) > 0.0 then
+        local from = GetAnimInitialOffsetPosition(dict, clip, m.at.x, m.at.y, m.at.z, 0.0, 0.0, m.at.w, 0.0, 2)
+        local far = #(from.xy - m.at.xy)
+        if far > 0.3 and far < 2.0 then at, turn = from, GetAnimInitialOffsetRotation(dict, clip, m.at.x, m.at.y, m.at.z, 0.0, 0.0, m.at.w, 0.0, 2).z end
+    end
+    TaskGoStraightToCoord(ped, at.x, at.y, m.at.z + 1.0, 1.0, 2500, (turn % 360) + 0.0, 0.1)
     local till = GetGameTimer() + 2500
     while GetGameTimer() < till and #(GetEntityCoords(ped).xy - at.xy) > 0.25 do C.lock() Wait(0) end
     ClearPedTasks(ped)
-    SetEntityHeading(ped, m.at.w)
+    SetEntityHeading(ped, turn)
+end
+-- Ends the animation. Nobody is left standing in the machine.
+local function leave(what, side)
+    if scene then NetworkStopSynchronisedScene(scene) scene = nil end
+    if C.dead() then return end
+    local ped, m = PlayerPedId(), Machines[what]
+    ClearPedTasks(ped)
+    if C.inside and #(GetEntityCoords(ped).xy - m.at.xy) < 0.4 then
+        local at = OffsetFrom(m.at, m.stand[side or 1])
+        SetEntityCoords(ped, at.x, at.y, at.z, false, false, false, false)
+    end
 end
 
 ---------------------------------------------------------------- strength test
@@ -43,13 +74,13 @@ local SOUND = { result_perfect = 'PerfectResult', result_good = 'GoodResult', re
 local function board(list) local out = {} for i, s in ipairs(list) do out[i] = { n = i, text = s.name, value = s.score } end return out end
 
 local function strength(res)
-    local dict, set = ('anim_heist@arcade@strength@%s@'):format(sex()), 'sum20_am_Axe_of_Fury_sounds'
+    local dict, set = dictOf('strength'), 'sum20_am_Axe_of_Fury_sounds'
     local ped = PlayerPedId()
     local hammer = C.prop('sum_prop_arcade_strength_ham_01a', GetEntityCoords(ped), 0.0)
     if hammer then
         FreezeEntityPosition(hammer, false)
         SetEntityCollision(hammer, false, false)
-        AttachEntityToEntity(hammer, ped, GetPedBoneIndex(ped, 28422), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, false, false, false, false, 2, true)
+        AttachEntityToEntity(hammer, ped, GetPedBoneIndex(ped, 60309), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, false, false, false, false, 2, true)
     end
     local list = board(res.board)
     C.hud({ title = L('machine_strength'), text = L('strength_ready'), list = list })
@@ -89,7 +120,7 @@ end
 ---------------------------------------------------------------- love meter
 local function loveGame(res)
     local side, set = res.side, 'DLC_H3_LoveMachine_Sounds'
-    local dict = ('anim_heist@arcade@love@%s@%s@'):format(sex(), side == 1 and 'left' or 'right')
+    local dict = dictOf('love', side)
     anim('love', dict, 'idle', true)
     local name, seconds = res.name, res.seconds
     if res.waiting then
@@ -135,7 +166,7 @@ RegisterNetEvent('rsg-arcade:client:love', function(m) if now and now.what == 'l
 local REACT = { 'reaction_surprised', 'reaction_pondering', 'reaction_confused', 'reaction_amused' }
 local function fortune(res)
     local set, box = 'dlc_ch_nazar_speaks_sounds', C.machine('fortune')
-    local dict = ('anim_heist@arcade@fortune@%s@'):format(sex())
+    local dict = dictOf('fortune')
     C.hud({ title = L('machine_fortune'), text = L('fortune_wait') })
     local long = anim('fortune', dict, 'start_game', false)
     local has = box and C.dict(dict)
@@ -164,7 +195,7 @@ function C.play(what)
         if not ok then print(('^1[rsg-arcade] %s: %s^0'):format(what, tostring(err))) end
     end
     C.hud(nil)
-    if not C.dead() then ClearPedTasks(PlayerPedId()) end
+    leave(what, res.side)
     if C.inside then Callback.await('stop') end
     if now == me then now = nil end
     C.busy = false

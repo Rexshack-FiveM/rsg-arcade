@@ -53,11 +53,16 @@ function C.playClaw(res)
     SetCamRot(cam, Claw.pitch, 0.0, M.at.w, 2)
     SetCamFov(cam, Claw.fov)
     RenderScriptCams(true, true, 700, true, false)
+    CreateThread(function() -- the player stands in front of the camera, so they do not see themselves, as in the game
+        while DoesCamExist(cam) and C.playing() do SetEntityLocallyInvisible(PlayerPedId()) Wait(0) end
+    end)
+    local ready = GetGameTimer() + C.clawAnim('idle_to_game', false)
     sound('start')
     local seconds, till, dropped = res.seconds, GetGameTimer() + res.seconds * 1000, false
-    local shown = -1
+    local shown, won = -1, false
     while C.playing() and not dropped do
         C.lock()
+        if ready and GetGameTimer() >= ready then ready = nil C.clawAnim('game', true) end
         local step, x, y = Config.Claw.speed * GetFrameTime(), axis(34, 35), axis(33, 32) -- A and D, S and W
         if x ~= 0 or y ~= 0 then
             pos = vector3(math.max(Claw.min.x, math.min(Claw.max.x, pos.x + x * step)), math.max(Claw.min.y, math.min(Claw.max.y, pos.y + y * step)), pos.z)
@@ -73,6 +78,7 @@ function C.playClaw(res)
         Wait(0)
     end
     if dropped and C.playing() then
+        C.clawAnim('press_grab', false)
         local got = Callback.await('clawDrop', pos.x, pos.y)
         if got and got.ok then
             C.hud({ title = L('machine_claw'), text = L('claw_down') })
@@ -92,6 +98,7 @@ function C.playClaw(res)
             go(over, 0.25, toy)
             go(Claw.home, 0.3, toy)
             if toy and C.playing() then
+                won = true
                 sound('release_toy')
                 go(vector3(Claw.home.x, Claw.home.y, 1.41), 0.3, toy)
                 if DoesEntityExist(toy) then SetEntityVisible(toy, false, false) end
@@ -110,4 +117,5 @@ function C.playClaw(res)
     show()
     RenderScriptCams(false, true, 700, true, false)
     DestroyCam(cam, false)
+    if dropped and C.playing() then C.wait(math.min(3000, C.clawAnim(won and 'win' or 'miss', false))) end
 end

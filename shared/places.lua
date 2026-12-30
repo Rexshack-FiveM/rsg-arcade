@@ -4,7 +4,7 @@ Arcades = {
     pixelpetes = { label = "Pixel Pete's", area = 'Paleto Bay', price = 90000, busy = 0.85, door = vector3(-247.69, 6212.92, 30.94), heading = 135.0 },
     wonderama = { label = 'Wonderama', area = 'Grapeseed', price = 100000, busy = 0.9, door = vector3(1695.17, 4785.12, 40.98), heading = 90.0 },
     videogeddon = { label = 'Videogeddon', area = 'La Mesa', price = 115000, busy = 1.0, door = vector3(758.35, -815.93, 25.29), heading = 270.0 },
-    warehouse = { label = 'Warehouse', area = 'Davis', price = 125000, busy = 1.05, door = vector3(-116.38, -1772.14, 28.86), heading = 230.0 },
+    warehouse = { label = 'Warehouse Arcade', area = 'Davis', price = 125000, busy = 1.05, door = vector3(-116.38, -1772.14, 28.86), heading = 230.0 },
     insertcoin = { label = 'Insert Coin', area = 'Rockford Hills', price = 140000, busy = 1.15, door = vector3(-1273.22, -304.11, 36.23), heading = 75.0 },
     eightbit = { label = 'Eight-Bit', area = 'West Vinewood', price = 150000, busy = 1.2, door = vector3(-599.52, 279.63, 81.07), heading = 175.0 },
 }
@@ -14,7 +14,7 @@ ArcadeOrder = { 'pixelpetes', 'wonderama', 'videogeddon', 'warehouse', 'insertco
 Room = {
     bucket = 50000,
     centre = vector3(2730.05, -380.79, -49.0),
-    exit = vector4(2738.12, -381.55, -49.37, 90.0),   -- where people come in, and go out again. The floor here is a step higher
+    exit = vector4(2737.89, -374.35, -48.99, 181.33), -- where people come in, and go out again. The height is the floor's, 1 m below a player's own coordinates
     desk = vector4(2723.66, -385.41, -49.97, 271.9),  -- the woman behind the bar, who has the books
     deskModels = { 'ig_wendy', 'a_f_y_hipster_01' },  -- the first one that exists
     floors = 8, murals = 8,                           -- entity_set_floor_option_01 to 08 and entity_set_mural_option_01 to 08

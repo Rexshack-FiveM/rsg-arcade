@@ -1,6 +1,6 @@
 # rsg-arcade: documentation
 
-Version 1.0.0. The doors, the room, the cabinet places and the machines come from the game's scripts (`am_mp_arcade.c`, `am_mp_arc_cab_manager.c` and the scripts of the machines). Prices and income are made for this framework, not the game's. The server decides about money, prizes, popularity and places; the client shows them.
+Version 1.0.4. The doors, the room, the cabinet places and the machines come from the game's scripts (`am_mp_arcade.c`, `am_mp_arc_cab_manager.c` and the scripts of the machines). Prices and income are made for this framework, not the game's. The server decides about money, prizes, popularity and places; the client shows them.
 
 ## Files
 | File | What it does |
@@ -64,6 +64,20 @@ Tested outside the game only. Look at:
 6. The love meter with two players, and the place of the fortune teller.
 7. Changing floors and wall paintings.
 8. The icon on the map, the prices and the income.
+
+## 1.0.1: fix
+At the fortune teller, the strength test and the love meter the player ended up inside the machine. The animations of the game start from the middle of the machine, and they are now played that way, so that the player stands in front of it.
+
+## 1.0.2: the other machines
+Checked against the game's scripts: the places of all four machines, the way they face, and both sides of the love meter are the game's own.
+- Strength test: the hammer is in the hand the game's animation uses.
+- Claw crane: the player stands where the game puts them and has the game's movements, also for other players. While the camera looks into the crane, players do not see their own body, which stood in front of it.
+
+## 1.0.3: the way in
+Players come in at the right place in the room, and the way out is there too (`Room.exit` in `shared/places.lua`).
+
+## 1.0.4: name
+The arcade in Davis is called Warehouse Arcade (it was Warehouse, its name in the game).
 
 ## Support
 - https://buymeacoffee.com/rexshack

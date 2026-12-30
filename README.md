@@ -8,7 +8,7 @@ Six arcades that players can own, for FiveM for GTA V Enhanced, with the game's 
 | Pixel Pete's | Paleto Bay | $90,000 |
 | Wonderama | Grapeseed | $100,000 |
 | Videogeddon | La Mesa | $115,000 |
-| Warehouse | Davis | $125,000 |
+| Warehouse Arcade | Davis | $125,000 |
 | Insert Coin | Rockford Hills | $140,000 |
 | Eight-Bit | West Vinewood | $150,000 |
 
@@ -42,6 +42,18 @@ See DOCS.md for details.
 
 ## Discord log
 Channel `arcade`: `set rsg_webhook_arcade "https://discord.com/api/webhooks/..."` in server.cfg, or the default `rsg_webhook`. See DOCS.md for what is logged.
+
+## 1.0.1: fix
+At the fortune teller, the strength test and the love meter the player no longer ends up inside the machine.
+
+## 1.0.2: the other machines
+The hammer of the strength test is in the hand its animation uses. At the claw crane the player has the game's movements and no longer stands in the view.
+
+## 1.0.3: the way in
+Players come in at the right place in the room, and the way out is there too (`Room.exit` in `shared/places.lua`).
+
+## 1.0.4: name
+The arcade in Davis is called Warehouse Arcade (it was Warehouse, its name in the game).
 
 ## Support
 - https://buymeacoffee.com/rexshack
