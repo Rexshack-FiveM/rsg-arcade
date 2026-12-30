@@ -174,5 +174,8 @@
   "target_door_unlock": "Deur van het slot doen",
   "target_door_lock": "Deur op slot doen",
   "target_door_out": "Deur openen",
-  "target_door_locked": "Op slot"
+  "target_door_locked": "Op slot",
+  "help_plush": "Druk op %s om de knuffel weg te stoppen.",
+  "err_hands": "Je hebt je handen vrij nodig.",
+  "err_vehicle": "Niet in een voertuig."
 }

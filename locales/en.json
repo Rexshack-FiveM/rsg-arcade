@@ -174,5 +174,8 @@
   "target_door_unlock": "Unlock the door",
   "target_door_lock": "Lock the door",
   "target_door_out": "Open the door",
-  "target_door_locked": "Locked"
+  "target_door_locked": "Locked",
+  "help_plush": "Press %s to put the plushie away.",
+  "err_hands": "You need your hands free.",
+  "err_vehicle": "Not in a vehicle."
 }

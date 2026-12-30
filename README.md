@@ -61,6 +61,15 @@ The manager's office and the secret door to the basement are locked, and only th
 ## 1.1.1: the office door
 The lock is on the manager's office only. Before, the door from the arcade to the corridor with the toilet was locked as well, and the spot to unlock them was between the two, where nobody could reach it.
 
+## 1.2.0: plushies in the hands
+Use a plushie in the inventory and your character holds it in both hands, and everybody near sees it. You can walk around with it. Use it again or press Backspace to put it away; it stays in your inventory all the time. It also goes away in a vehicle, in water, with a weapon in the hand, while playing a machine, and when the item is given away.
+
+## 1.2.1: fix
+The plushie in the hands is the right way up.
+
+## 1.2.2: height
+The plushie sits 12 cm higher, with its middle between the hands.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

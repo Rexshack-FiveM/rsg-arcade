@@ -174,5 +174,8 @@
   "target_door_unlock": "ドアの鍵を開ける",
   "target_door_lock": "ドアに鍵をかける",
   "target_door_out": "ドアを開ける",
-  "target_door_locked": "施錠中"
+  "target_door_locked": "施錠中",
+  "help_plush": "%sでぬいぐるみをしまう。",
+  "err_hands": "両手を空けておく必要がある。",
+  "err_vehicle": "乗り物の中ではできない。"
 }

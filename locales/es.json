@@ -174,5 +174,8 @@
   "target_door_unlock": "Quitar la llave a la puerta",
   "target_door_lock": "Cerrar la puerta con llave",
   "target_door_out": "Abrir la puerta",
-  "target_door_locked": "Cerrada con llave"
+  "target_door_locked": "Cerrada con llave",
+  "help_plush": "Pulsa %s para guardar el peluche.",
+  "err_hands": "Necesitas las manos libres.",
+  "err_vehicle": "No dentro de un vehículo."
 }

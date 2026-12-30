@@ -174,5 +174,8 @@
   "target_door_unlock": "Tür aufschließen",
   "target_door_lock": "Tür abschließen",
   "target_door_out": "Tür öffnen",
-  "target_door_locked": "Abgeschlossen"
+  "target_door_locked": "Abgeschlossen",
+  "help_plush": "Drücke %s, um das Plüschtier wegzustecken.",
+  "err_hands": "Du brauchst freie Hände.",
+  "err_vehicle": "Nicht in einem Fahrzeug."
 }

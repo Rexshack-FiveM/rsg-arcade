@@ -174,5 +174,8 @@
   "target_door_unlock": "Ξεκλείδωσε την πόρτα",
   "target_door_lock": "Κλείδωσε την πόρτα",
   "target_door_out": "Άνοιξε την πόρτα",
-  "target_door_locked": "Κλειδωμένη"
+  "target_door_locked": "Κλειδωμένη",
+  "help_plush": "Πάτησε %s για να βάλεις το λούτρινο στην τσέπη.",
+  "err_hands": "Χρειάζεσαι ελεύθερα χέρια.",
+  "err_vehicle": "Όχι μέσα σε όχημα."
 }

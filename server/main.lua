@@ -252,8 +252,12 @@ local function addItems()
             local ok, have = pcall(function() return inv:Items() end)
             if ok and type(have) == 'table' and next(have) then
                 for name, p in pairs(Config.Plushies) do
-                    if not have[name] then
-                        local added, err = inv:AddItemDefinition(name, p.item)
+                    local old = have[name]
+                    if not old or not old.use then -- new, or from before 1.2.0: without use it has no Use button. The rest stays as the owner set it
+                        local new = {}
+                        for k, v in pairs(old or p.item) do new[k] = v end
+                        new.use = { consume = 0, serverEvent = 'rsg-arcade:server:hold' } -- server/plush.lua
+                        local added, err = inv:AddItemDefinition(name, new)
                         if not added then print(('^1[rsg-arcade] item %s was not added: %s^0'):format(name, tostring(err))) end
                     end
                 end

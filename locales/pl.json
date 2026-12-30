@@ -174,5 +174,8 @@
   "target_door_unlock": "Otwórz drzwi kluczem",
   "target_door_lock": "Zamknij drzwi na klucz",
   "target_door_out": "Otwórz drzwi",
-  "target_door_locked": "Zamknięte na klucz"
+  "target_door_locked": "Zamknięte na klucz",
+  "help_plush": "Naciśnij %s, aby schować pluszaka.",
+  "err_hands": "Musisz mieć wolne ręce.",
+  "err_vehicle": "Nie w pojeździe."
 }

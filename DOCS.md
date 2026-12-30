@@ -1,6 +1,6 @@
 # rsg-arcade: documentation
 
-Version 1.1.1. The doors, the room, the cabinet places and the machines come from the game's scripts (`am_mp_arcade.c`, `am_mp_arc_cab_manager.c` and the scripts of the machines). Prices and income are made for this framework, not the game's. The server decides about money, prizes, popularity and places; the client shows them.
+Version 1.2.2. The doors, the room, the cabinet places and the machines come from the game's scripts (`am_mp_arcade.c`, `am_mp_arc_cab_manager.c` and the scripts of the machines). Prices and income are made for this framework, not the game's. The server decides about money, prizes, popularity and places; the client shows them.
 
 ## Files
 | File | What it does |
@@ -91,6 +91,20 @@ The manager's office and the secret door to the basement are locked, and only th
 
 ## 1.1.1: the office door
 The lock is on the manager's office only. Before, the door from the arcade to the corridor with the toilet was locked as well, and the spot to unlock them was between the two, where nobody could reach it.
+
+## 1.2.0: plushies in the hands
+Use a plushie in the inventory and your character holds it in both hands, and everybody near sees it. You can walk around with it. Use it again or press Backspace to put it away; it stays in your inventory all the time. It also goes away in a vehicle, in water, with a weapon in the hand, while playing a machine, and when the item is given away.
+
+- Settings: `Config.Hold` (pose, place between the hands, key, how far others see it).
+- The plushies already in `rsg_items` get their Use button when the resource starts; everything else in them stays as it was.
+- Other players' games draw the plushie from the player state bag `rsgPlush`, so no object is sent over the network.
+- To check in game: whether the plushie sits between the hands and faces forward. If not, change `pos` and `rot`.
+
+## 1.2.1: fix
+The plushie in the hands is the right way up.
+
+## 1.2.2: height
+The plushie sits 12 cm higher, with its middle between the hands.
 
 ## Support
 - https://buymeacoffee.com/rexshack

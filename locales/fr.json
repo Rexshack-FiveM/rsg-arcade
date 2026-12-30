@@ -174,5 +174,8 @@
   "target_door_unlock": "Déverrouiller la porte",
   "target_door_lock": "Fermer la porte à clé",
   "target_door_out": "Ouvrir la porte",
-  "target_door_locked": "Fermée à clé"
+  "target_door_locked": "Fermée à clé",
+  "help_plush": "Appuie sur %s pour ranger la peluche.",
+  "err_hands": "Tu dois avoir les mains libres.",
+  "err_vehicle": "Pas dans un véhicule."
 }

@@ -174,5 +174,8 @@
   "target_door_unlock": "Descuie ușa",
   "target_door_lock": "Încuie ușa",
   "target_door_out": "Deschide ușa",
-  "target_door_locked": "Încuiată"
+  "target_door_locked": "Încuiată",
+  "help_plush": "Apasă %s ca să pui plușul la loc.",
+  "err_hands": "Ai nevoie de mâinile libere.",
+  "err_vehicle": "Nu într-un vehicul."
 }

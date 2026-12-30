@@ -70,6 +70,13 @@ Config.Plushies = {
     plush_master = { model = 'ch_prop_master_09a', rare = true, item = { label = 'Master plushie', weight = 400, stack = 5, description = 'The rarest one from the claw crane.' } },
 }
 
+-- A plushie in the hands: use it in the inventory. bone: the chest; pos: where the middle of the plushie is from there (up, forward, to the side), in metres. An estimate.
+Config.Hold = {
+    dict = 'impexp_int-0', clip = 'mp_m_waremech_01_dual-0', bone = 24817, pos = vector3(-0.08, 0.44, 0.0), rot = vector3(180.0, 90.0, 0.0),
+    key = 194, keyName = '~INPUT_FRONTEND_RRIGHT~', -- Backspace, B on a controller: puts it away. Change keyName with it
+    view = 40.0,                                    -- metres: players farther away do not see it
+}
+
 Config.Blip = { sprite = 740, colour = 27, scale = 0.8 } -- everybody sees it. false for none
 
 Config.LogRows = 30          -- lines of history on the page

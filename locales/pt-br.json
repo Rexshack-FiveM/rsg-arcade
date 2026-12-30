@@ -174,5 +174,8 @@
   "target_door_unlock": "Destrancar a porta",
   "target_door_lock": "Trancar a porta",
   "target_door_out": "Abrir a porta",
-  "target_door_locked": "Trancada"
+  "target_door_locked": "Trancada",
+  "help_plush": "Pressione %s para guardar a pelúcia.",
+  "err_hands": "Você precisa estar com as mãos livres.",
+  "err_vehicle": "Não dentro de um veículo."
 }
