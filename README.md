@@ -1,0 +1,48 @@
+# rsg-arcade
+
+Six arcades that players can own, for FiveM for GTA V Enhanced, with the game's own arcade room. The owner buys cabinets, visitors come by themselves and fill the safe, and players use four machines: a claw crane with real plushies, a strength test, a love meter and a fortune teller.
+
+## The arcades
+| Arcade | Place | Price before tax |
+|---|---|---|
+| Pixel Pete's | Paleto Bay | $90,000 |
+| Wonderama | Grapeseed | $100,000 |
+| Videogeddon | La Mesa | $115,000 |
+| Warehouse | Davis | $125,000 |
+| Insert Coin | Rockford Hills | $140,000 |
+| Eight-Bit | West Vinewood | $150,000 |
+
+A dearer arcade has more visitors. Every arcade is open to everybody, also while nobody owns it.
+
+## Owning one
+- **Cabinets.** Five come with the arcade. Twelve kinds can be bought for $1,500 to $6,000, for 25 places (4 of them for wide cabinets). Each one earns $3 to $7 every 10 minutes when the arcade is full. Players cannot play the screens; the visitors do.
+- **Popularity** goes up when players use the machines and when a broken cabinet is repaired, and goes down with time. A popular arcade has more visitors and earns more.
+- **Repairs.** Cabinets break now and then and earn nothing until the owner or a worker repairs them. A worker gets $20 for it out of the safe.
+- **Safe.** Visitors stop paying when it holds $20,000, so it has to be emptied.
+- **Staff and looks.** Up to 8 workers, 8 floors and 8 wall paintings.
+
+## The four machines
+- **Claw crane** ($5): steer with W, A, S and D, drop the claw with Space. Nine plushies, three of them rare. They are items without a cash value.
+- **Strength test** ($5): press E or Space as fast as you can. The best five of the arcade are on a board.
+- **Love meter** ($5): two players stop a swinging hand, and the machine says what they are to each other.
+- **Fortune teller** ($3): one of 20 texts.
+
+What players pay goes into the owner's safe, without the sales tax.
+
+## Install
+1. Needs rsg-core 2.29.4, rsg-inventory, oxmysql and rsg-ipl (it loads the arcade room). rsg-economy, rsg-police, rsg-target, rsg-anticheat, rsg-admin 1.19.1 and rsg-chat 1.2.20 are used when they run.
+2. Add `ensure rsg-arcade` to server.cfg after rsg-inventory and rsg-ipl.
+3. The tables and the nine items are created by themselves. Tables by hand: `sql/rsg-arcade.sql`. The pictures of the items are in rsg-inventory 2.27.0.
+
+Settings: `shared/config.lua`, places: `shared/places.lua`. Language: `setr rsg_locale "en"` (en, de, el, es, fr, ja, nl, pl, pt-br, ro).
+
+To try it (permission `rsg.admin`), inside an arcade or at its door: `/arcade toys` fills the claw crane, `/arcade break` breaks a cabinet, `/arcade popular 80` sets the popularity and `/arcade release` takes the arcade away from its owner. `/arcadeleave` brings you outside when the door does not work.
+
+See DOCS.md for details.
+
+## Discord log
+Channel `arcade`: `set rsg_webhook_arcade "https://discord.com/api/webhooks/..."` in server.cfg, or the default `rsg_webhook`. See DOCS.md for what is logged.
+
+## Support
+- https://buymeacoffee.com/rexshack
+- https://rexshack.tebex.store

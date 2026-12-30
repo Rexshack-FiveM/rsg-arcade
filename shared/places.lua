@@ -1,0 +1,68 @@
+-- From the game's own scripts am_mp_arcade.c, am_mp_arc_cab_manager.c and am_mp_arcade_claw_crane.c, except where it says estimate.
+-- The six arcades. busy: how many visitors come, compared with the others (my numbers). They all use the same room, each in a world of its own (routing bucket).
+Arcades = {
+    pixelpetes = { label = "Pixel Pete's", area = 'Paleto Bay', price = 90000, busy = 0.85, door = vector3(-247.69, 6212.92, 30.94), heading = 135.0 },
+    wonderama = { label = 'Wonderama', area = 'Grapeseed', price = 100000, busy = 0.9, door = vector3(1695.17, 4785.12, 40.98), heading = 90.0 },
+    videogeddon = { label = 'Videogeddon', area = 'La Mesa', price = 115000, busy = 1.0, door = vector3(758.35, -815.93, 25.29), heading = 270.0 },
+    warehouse = { label = 'Warehouse', area = 'Davis', price = 125000, busy = 1.05, door = vector3(-116.38, -1772.14, 28.86), heading = 230.0 },
+    insertcoin = { label = 'Insert Coin', area = 'Rockford Hills', price = 140000, busy = 1.15, door = vector3(-1273.22, -304.11, 36.23), heading = 75.0 },
+    eightbit = { label = 'Eight-Bit', area = 'West Vinewood', price = 150000, busy = 1.2, door = vector3(-599.52, 279.63, 81.07), heading = 175.0 },
+}
+-- heading above: where somebody who comes out looks (estimate).
+ArcadeOrder = { 'pixelpetes', 'wonderama', 'videogeddon', 'warehouse', 'insertcoin', 'eightbit' } -- the world is Room.bucket + the place in this list
+
+Room = {
+    bucket = 50000,
+    centre = vector3(2730.05, -380.79, -49.0),
+    exit = vector4(2738.12, -381.55, -49.37, 90.0),   -- where people come in, and go out again. The floor here is a step higher
+    desk = vector4(2723.66, -385.41, -49.97, 271.9),  -- the woman behind the bar, who has the books
+    deskModels = { 'ig_wendy', 'a_f_y_hipster_01' },  -- the first one that exists
+    floors = 8, murals = 8,                           -- entity_set_floor_option_01 to 08 and entity_set_mural_option_01 to 08
+    floor = 1, mural = 5,                             -- what rsg-ipl shows, put back when somebody leaves
+}
+
+-- The four machines: where they stand, and where somebody who uses them stands (from the machine: to the side, forward, up).
+Machines = {
+    claw = { model = 'ch_prop_arcade_claw_01a', at = vector4(2731.353, -371.671, -50.0, 0.0), stand = { vector3(0.0, -0.95, 0.0) } },
+    strength = { model = 'sum_prop_arcade_strength_01a', at = vector4(2733.5, -371.671, -49.99, 0.0), stand = { vector3(0.0, -1.0, 0.0) } },
+    love = { model = 'ch_prop_arcade_love_01a', at = vector4(2735.393, -371.401, -50.0, 0.0), stand = { vector3(-0.4, -0.9, 0.0), vector3(0.4, -0.9, 0.0) } },
+    fortune = { model = 'ch_prop_arcade_fortune_01a', at = vector4(2730.043, -373.551, -50.0, 90.0), stand = { vector3(0.0, -0.9, 0.0) } }, -- a cabinet place of the game; that it is this one is an estimate
+}
+
+-- Inside the claw crane, in metres from the machine.
+Claw = {
+    parts = { -- how far each part follows the claw: the rail moves to the back and to the front, the carriage and the claw also to the sides
+        carriage = { model = 'ch_prop_arcade_claw_01a_r2', at = vector3(-0.29, -0.097, 1.723), x = true, y = true },
+        rail = { model = 'ch_prop_arcade_claw_01a_r1', at = vector3(0.004, -0.1, 1.785), y = true },
+        claw = { model = 'ch_prop_arcade_claw_01a_c_d', at = vector3(-0.29, -0.097, 1.68), x = true, y = true, z = true },
+    },
+    home = vector3(-0.29, -0.097, 1.68),
+    min = vector2(-0.29, -0.097), max = vector2(0.29, 0.54),
+    down = 1.27,                    -- how low the claw goes (estimate)
+    hang = 0.25,                    -- how far a plushie hangs under the claw (estimate)
+    cam = vector3(0.0, -0.862, 1.571), pitch = -18.69, fov = 50.68,
+    toys = { vector3(0.02, -0.01, 1.01), vector3(0.24, -0.04, 1.01), vector3(0.29, 0.19, 1.01), vector3(0.06, 0.2, 1.01), vector3(-0.24, 0.25, 1.02),
+        vector3(-0.25, 0.55, 1.01), vector3(0.01, 0.55, 1.04), vector3(0.3, 0.55, 1.025), vector3(0.2, 0.37, 1.01), vector3(-0.06, 0.37, 1.01) },
+}
+
+-- Where cabinets stand: x, y, z and heading. big: wide places.
+Slots = {
+    { at = vector4(2728.738, -383.07, -50.0, 180.0) }, { at = vector4(2729.64, -383.07, -50.0, 180.0) }, { at = vector4(2728.738, -384.72, -50.0, 0.0) }, { at = vector4(2729.638, -384.72, -50.0, 0.0) },
+    { at = vector4(2733.81, -375.180, -50.0, -90.0) }, { at = vector4(2733.81, -376.083, -50.0, -90.0) }, { at = vector4(2733.81, -376.983, -50.0, -90.0) }, { at = vector4(2733.81, -377.882, -50.0, -90.0) },
+    { at = vector4(2723.36, -379.508, -50.0, 0.0) }, { at = vector4(2724.33, -379.508, -50.0, 0.0) }, { at = vector4(2725.291, -379.508, -50.0, 0.0) }, { at = vector4(2726.251, -379.508, -50.0, 0.0) },
+    { at = vector4(2727.211, -379.508, -50.0, 0.0) }, { at = vector4(2728.201, -379.508, -50.0, 0.0) }, { at = vector4(2729.147, -379.508, -50.0, 0.0) },
+    { at = vector4(2734.327, -385.089, -50.0, -90.0) }, { at = vector4(2733.891, -386.164, -50.0, -135.0) }, { at = vector4(2733.226, -386.83, -50.0, -135.0) }, { at = vector4(2732.556, -387.504, -50.0, -135.0) },
+    { at = vector4(2730.043, -375.461, -50.0, 90.0) }, { at = vector4(2730.043, -374.551, -50.0, 90.0) },
+    { big = true, at = vector4(2733.93, -382.84, -50.0, -90.0) }, { big = true, at = vector4(2738.177, -385.993, -49.41, -90.0) }, { big = true, at = vector4(2731.607, -391.839, -49.41, 180.0) },
+    { big = true, at = vector4(2730.444, -377.6, -50.0, 90.0) },
+}
+
+-- People who come to play. Each place gets another one.
+VisitorModels = { 'a_m_y_hipster_01', 'a_f_y_hipster_02', 'a_m_y_skater_01', 'a_f_y_skater_01', 'a_m_y_stwhi_02', 'a_f_y_hipster_04', 'a_m_y_skater_02', 'a_m_y_beachvesp_01' }
+
+-- A place given from a machine (to the side, forward, up) in the world.
+function OffsetFrom(at, o)
+    local r = math.rad(at.w)
+    local c, s = math.cos(r), math.sin(r)
+    return vector3(at.x + o.x * c - o.y * s, at.y + o.x * s + o.y * c, at.z + o.z)
+end

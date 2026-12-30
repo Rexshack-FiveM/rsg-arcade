@@ -1,0 +1,4 @@
+-- rsg-arcade creates these tables by itself (Config.AutoDatabase). Import them by hand only when that is off.
+CREATE TABLE IF NOT EXISTS rsg_arcade (id VARCHAR(20) NOT NULL PRIMARY KEY, owner VARCHAR(20) NOT NULL DEFAULT '', owner_name VARCHAR(60) NOT NULL DEFAULT '', price INT UNSIGNED NOT NULL DEFAULT 0, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS rsg_arcade_team (arcade VARCHAR(20) NOT NULL, citizenid VARCHAR(20) NOT NULL, name VARCHAR(60) NOT NULL DEFAULT '', PRIMARY KEY (arcade, citizenid));
+CREATE TABLE IF NOT EXISTS rsg_arcade_log (id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, arcade VARCHAR(20) NOT NULL, name VARCHAR(60) NOT NULL DEFAULT '', kind VARCHAR(20) NOT NULL, amount INT NOT NULL DEFAULT 0, created INT UNSIGNED NOT NULL, KEY arcade (arcade, id), KEY created (created));
