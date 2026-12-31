@@ -1,6 +1,6 @@
 # rsg-arcade: documentation
 
-Version 1.3.0. The doors, the room, the cabinet places and the machines come from the game's scripts (`am_mp_arcade.c`, `am_mp_arc_cab_manager.c` and the scripts of the machines). Prices and income are made for this framework, not the game's. The server decides about money, prizes, popularity and places; the client shows them.
+Version 1.3.1. The doors, the room, the cabinet places and the machines come from the game's scripts (`am_mp_arcade.c`, `am_mp_arc_cab_manager.c` and the scripts of the machines). Prices and income are made for this framework, not the game's. The server decides about money, prizes, popularity and places; the client shows them.
 
 ## Files
 | File | What it does |
@@ -116,6 +116,14 @@ The spot to repair a cabinet was a small ball in its middle, which could not be 
 
 ## Owner on the map (1.3.0)
 The icon on the map shows who owns the business: Videogeddon (Mia Jones). It changes for everybody online as soon as it is bought, sold or taken back. An arcade without an owner reads "For sale:" and its name; before, every arcade was just called "Arcade". `Config.BlipOwner` sets how it is written; `false` leaves the owner out. The server sends the name saved with the purchase (`owner_name`). Not tested in game yet.
+
+## 1.3.1: the Axe of Fury reacts
+When the hammer lands, the red bar on the Axe of Fury climbs to your score and drops again, the screen counts up to the score, and the machine sounds. A new best score or the full 1100 points makes the lights and the screen flash. The screen also shows the best score of the arcade, and the hammer rests on the machine when nobody uses it. Everybody in the same arcade sees it.
+
+- Cause: the game keeps the bar, the lights and the resting hammer as separate objects and draws the bar and the screen itself. They were missing. The sounds of the hit had wrong names, so there was none.
+- `client/axe.lua` holds all of it, with the models in `Machines.strength.parts` (`shared/places.lua`). Models, times and heights are the game's own.
+- The server tells the others in the same arcade the score (`rsg-arcade:client:axe`). It gives no prize, as before.
+- Not tested in game yet. To check: that the bar and the screen are drawn, and that the hammer rests in the right place.
 
 ## Support
 - https://buymeacoffee.com/rexshack

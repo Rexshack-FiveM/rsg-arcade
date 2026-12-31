@@ -139,7 +139,7 @@ function W.view(a, cid)
         local t = a.toys[i]
         toys[i] = t and t.item and { item = t.item, x = t.x, y = t.y } or false
     end
-    return { key = a.key, role = W.role(a, cid), cabs = cabs, toys = toys, crowd = a.crowd, floor = a.d.floor, mural = a.d.mural,
+    return { key = a.key, role = W.role(a, cid), best = a.d.scores[1] and a.d.scores[1].s or 0, cabs = cabs, toys = toys, crowd = a.crowd, floor = a.d.floor, mural = a.d.mural,
         doors = { office = a.open.office == true, basement = a.open.basement == true },
         prices = { claw = W.playPrice('claw'), strength = W.playPrice('strength'), love = W.playPrice('love'), fortune = W.playPrice('fortune') } }
 end

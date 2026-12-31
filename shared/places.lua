@@ -24,7 +24,13 @@ Room = {
 -- The four machines: where they stand, and where somebody who uses them stands (from the machine: to the side, forward, up).
 Machines = {
     claw = { model = 'ch_prop_arcade_claw_01a', at = vector4(2731.353, -371.671, -50.0, 0.0), stand = { vector3(0.0, -0.95, 0.0) } },
-    strength = { model = 'sum_prop_arcade_strength_01a', at = vector4(2733.5, -371.671, -49.99, 0.0), stand = { vector3(0.0, -1.0, 0.0) } },
+    strength = { model = 'sum_prop_arcade_strength_01a', at = vector4(2733.5, -371.671, -49.99, 0.0), stand = { vector3(0.0, -1.0, 0.0) },
+        parts = { -- what moves or lights up on it (over: upside down)
+            hammer = { model = 'sum_prop_arcade_strength_ham_01a', at = vector3(0.005, -0.2, 0.985), over = true },
+            lighton = { model = 'sum_prop_arcade_str_lighton', at = vector3(0.0, 0.0, 0.0) },
+            lightoff = { model = 'sum_prop_arcade_str_lightoff', at = vector3(0.0, 0.0, 0.0) },
+            bar = { model = 'sum_prop_arcade_str_bar_01a', at = vector3(0.0, 0.0, 0.0) },
+        } },
     love = { model = 'ch_prop_arcade_love_01a', at = vector4(2735.393, -371.401, -50.0, 0.0), stand = { vector3(-0.4, -0.9, 0.0), vector3(0.4, -0.9, 0.0) } },
     fortune = { model = 'ch_prop_arcade_fortune_01a', at = vector4(2730.043, -373.551, -50.0, 90.0), stand = { vector3(0.0, -0.9, 0.0) } }, -- a cabinet place of the game; that it is this one is an estimate
 }

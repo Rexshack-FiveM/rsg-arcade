@@ -79,6 +79,9 @@ The spot to repair a cabinet was a small ball in its middle, which could not be 
 ## 1.3.0: the owner on the map
 The icon on the map shows who owns the business: Videogeddon (Mia Jones). It changes for everybody online as soon as it is bought, sold or taken back. An arcade without an owner reads "For sale:" and its name; before, every arcade was just called "Arcade". `Config.BlipOwner` sets how it is written; `false` leaves the owner out.
 
+## 1.3.1: the Axe of Fury reacts
+When the hammer lands, the red bar on the Axe of Fury climbs to your score and drops again, the screen counts up to the score, and the machine sounds. A new best score or the full 1100 points makes the lights and the screen flash. The screen also shows the best score of the arcade, and the hammer rests on the machine when nobody uses it. Everybody in the same arcade sees it.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

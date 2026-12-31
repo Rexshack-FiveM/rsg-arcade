@@ -187,7 +187,9 @@ W.on('strengthDone', function(src, score)
         for id, at in pairs(W.inside) do if at.key == a.key and id ~= src then W.notify(id, 'record_other', 'info', W.nameOf(src), score) end end
         W.log(Config.LogRecords, 'record', src, 'New best score at the strength test', 'info', { { name = 'Arcade', value = Arcades[a.key].label }, { name = 'Score', value = tostring(score) } })
     end
-    return { ok = true, record = score > first }
+    -- The machine is on every player's own game, so the others in this arcade are told what it has to show.
+    for id, at in pairs(W.inside) do if at.key == a.key and id ~= src then TriggerClientEvent('rsg-arcade:client:axe', id, score, first) end end
+    return { ok = true, record = score > first, before = first }
 end)
 
 ---------------------------------------------------------------- the love meter

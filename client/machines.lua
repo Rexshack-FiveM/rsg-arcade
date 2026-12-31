@@ -65,12 +65,6 @@ local function leave(what, side)
 end
 
 ---------------------------------------------------------------- strength test
-local function resultClip(score, max)
-    local part = score / max
-    return part > 0.75 and 'result_perfect' or part > 0.5 and 'result_good' or part > 0.25 and 'result_average' or 'result_bad'
-end
-local HIT = { result_perfect = 0.233, result_good = 0.225, result_average = 0.178, result_bad = 0.187 } -- when the hammer lands, from the game's script
-local SOUND = { result_perfect = 'PerfectResult', result_good = 'GoodResult', result_average = 'AverageResult', result_bad = 'BadResult' }
 local function board(list) local out = {} for i, s in ipairs(list) do out[i] = { n = i, text = s.name, value = s.score } end return out end
 
 local function strength(res)
@@ -81,6 +75,12 @@ local function strength(res)
         FreezeEntityPosition(hammer, false)
         SetEntityCollision(hammer, false, false)
         AttachEntityToEntity(hammer, ped, GetPedBoneIndex(ped, 60309), 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, false, false, false, false, 2, true)
+    end
+    C.axeHammer(false) -- the one on the machine is in the hand now
+    local function putBack()
+        if hammer and DoesEntityExist(hammer) then DeleteEntity(hammer) end
+        hammer = nil
+        C.axeHammer(true)
     end
     local list = board(res.board)
     C.hud({ title = L('machine_strength'), text = L('strength_ready'), list = list })
@@ -106,15 +106,22 @@ local function strength(res)
     end
     if C.playing() and not stopped then
         local score = math.floor(power / 100 * res.max + 0.5)
-        local clip = resultClip(score, res.max)
+        local clip = C.axeResult(score)
+        local part, from = C.axe[clip], GetGameTimer()
         local long = anim('strength', dict, clip, false)
+        local function untilPart(p) C.wait(from + math.floor(long * p) - GetGameTimer()) end
         local answer = Callback.await('strengthDone', score)
-        C.wait(math.floor(long * HIT[clip]))
-        sound('strength', SOUND[clip], set)
-        C.hud({ title = L('machine_strength'), text = L(answer and answer.record and 'strength_record' or 'strength_score', score), bar = score / res.max, value = tostring(score), good = answer and answer.record, list = list })
-        C.wait(math.max(2500, math.min(5000, math.floor(long * (1 - HIT[clip])))))
+        untilPart(part.hit)
+        if C.playing() then
+            C.axeHit(score, answer and answer.before or score)
+            C.hud({ title = L('machine_strength'), text = L(answer and answer.record and 'strength_record' or 'strength_score', score), bar = score / res.max, value = tostring(score), good = answer and answer.record, list = list })
+            local hit = GetGameTimer()
+            untilPart(part.back)
+            putBack()
+            C.wait(hit + (answer and answer.record and 5000 or 3500) - GetGameTimer())
+        end
     end
-    if hammer and DoesEntityExist(hammer) then DeleteEntity(hammer) end
+    putBack()
 end
 
 ---------------------------------------------------------------- love meter
