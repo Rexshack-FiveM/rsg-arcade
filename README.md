@@ -76,6 +76,9 @@ The Race and Chase cabinets have their cars, trucks and motorcycles, and Badland
 ## 1.2.4: repairing every cabinet
 The spot to repair a cabinet was a small ball in its middle, which could not be reached on the wide cabinets because of the platform in front. Now the whole cabinet can be aimed at, with its car, motorcycle or gun, from the front, the side or the platform.
 
+## 1.3.0: the owner on the map
+The icon on the map shows who owns the business: Videogeddon (Mia Jones). It changes for everybody online as soon as it is bought, sold or taken back. An arcade without an owner reads "For sale:" and its name; before, every arcade was just called "Arcade". `Config.BlipOwner` sets how it is written; `false` leaves the owner out.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

@@ -78,6 +78,7 @@ Config.Hold = {
 }
 
 Config.Blip = { sprite = 740, colour = 27, scale = 0.8 } -- everybody sees it. false for none
+Config.BlipOwner = '%s (%s)' -- name on the map once it has an owner: the business, then the owner. false leaves the owner out
 
 Config.LogRows = 30          -- lines of history on the page
 Config.LogKeepDays = 30

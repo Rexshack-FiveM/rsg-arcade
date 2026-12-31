@@ -1,5 +1,5 @@
 {
-  "blip": "Arcade",
+  "blip_sale": "For sale: %s",
   "bought": "%s is yours.",
   "broke": "%s: a cabinet broke down. Broken now: %s.",
   "cabinet_in": "%s stands in your arcade now.",

@@ -1,5 +1,5 @@
 {
-  "blip": "Salón recreativo",
+  "blip_sale": "En venta: %s",
   "bought": "%s es tuyo.",
   "broke": "%s: se ha estropeado una máquina. Averiadas ahora: %s.",
   "cabinet_in": "%s ya está en tu salón.",

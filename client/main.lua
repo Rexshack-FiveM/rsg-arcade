@@ -97,19 +97,23 @@ local function drop()
     for _, b in pairs(blips) do if DoesBlipExist(b) then RemoveBlip(b) end end
     blips = {}
 end
+-- The name on the map of a business with an owner.
+local function named(label, owner)
+    return Config.BlipOwner and owner and Config.BlipOwner:format(label, (owner:gsub('~', ''))) or label
+end
 RegisterNetEvent('rsg-arcade:client:mine', function(mine)
     C.mine = next(mine) and mine or nil
     drop()
     if not C.mine or not Config.Blip then return end
     for _, key in ipairs(ArcadeOrder) do
-        local at, look = Arcades[key].door, Config.Blip
+        local at, look, m, label = Arcades[key].door, Config.Blip, C.mine[key] or {}, Arcades[key].label
         local b = AddBlipForCoord(at.x, at.y, at.z)
         SetBlipSprite(b, look.sprite)
         SetBlipColour(b, look.colour)
         SetBlipScale(b, look.scale)
         SetBlipAsShortRange(b, true)
         BeginTextCommandSetBlipName('STRING')
-        AddTextComponentSubstringPlayerName(L('blip'))
+        AddTextComponentSubstringPlayerName(m.owned and named(label, m.owner) or L('blip_sale', label))
         EndTextCommandSetBlipName(b)
         blips[key] = b
     end

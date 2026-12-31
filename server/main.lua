@@ -213,7 +213,7 @@ function W.sendMine(src)
     local cid = core:GetCitizenId(src)
     if not cid then return end
     local out = {}
-    for key, a in pairs(W.all) do out[key] = { owned = a.owner ~= '', role = W.role(a, cid) } end
+    for key, a in pairs(W.all) do out[key] = { owned = a.owner ~= '', owner = a.owner ~= '' and a.ownerName or nil, role = W.role(a, cid) } end
     TriggerClientEvent('rsg-arcade:client:mine', src, out)
 end
 function W.sendAll() for _, id in ipairs(GetPlayers()) do W.sendMine(tonumber(id)) end end

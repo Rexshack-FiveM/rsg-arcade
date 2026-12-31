@@ -1,5 +1,5 @@
 {
-  "blip": "Fliperama",
+  "blip_sale": "À venda: %s",
   "bought": "%s é seu.",
   "broke": "%s: uma máquina quebrou. Quebradas agora: %s.",
   "cabinet_in": "%s agora está no seu fliperama.",

@@ -1,5 +1,5 @@
 {
-  "blip": "Salle d'arcade",
+  "blip_sale": "À vendre : %s",
   "bought": "%s est à toi.",
   "broke": "%s : une borne est tombée en panne. En panne maintenant : %s.",
   "cabinet_in": "%s se trouve maintenant dans ta salle.",

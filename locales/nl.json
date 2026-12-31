@@ -1,5 +1,5 @@
 {
-  "blip": "Speelhal",
+  "blip_sale": "Te koop: %s",
   "bought": "%s is nu van jou.",
   "broke": "%s: er is een kast stukgegaan. Nu kapot: %s.",
   "cabinet_in": "%s staat nu in je speelhal.",

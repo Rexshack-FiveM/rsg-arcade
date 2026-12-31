@@ -1,5 +1,5 @@
 {
-  "blip": "Sală de jocuri",
+  "blip_sale": "De vânzare: %s",
   "bought": "%s este acum a ta.",
   "broke": "%s: s-a stricat un aparat. Stricate acum: %s.",
   "cabinet_in": "%s se află acum în sala ta.",
