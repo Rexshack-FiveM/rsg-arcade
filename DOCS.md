@@ -1,6 +1,6 @@
 # rsg-arcade: documentation
 
-Version 1.3.1. The doors, the room, the cabinet places and the machines come from the game's scripts (`am_mp_arcade.c`, `am_mp_arc_cab_manager.c` and the scripts of the machines). Prices and income are made for this framework, not the game's. The server decides about money, prizes, popularity and places; the client shows them.
+Version 1.3.2. The doors, the room, the cabinet places and the machines come from the game's scripts (`am_mp_arcade.c`, `am_mp_arc_cab_manager.c` and the scripts of the machines). Prices and income are made for this framework, not the game's. The server decides about money, prizes, popularity and places; the client shows them.
 
 ## Files
 | File | What it does |
@@ -124,6 +124,13 @@ When the hammer lands, the red bar on the Axe of Fury climbs to your score and d
 - `client/axe.lua` holds all of it, with the models in `Machines.strength.parts` (`shared/places.lua`). Models, times and heights are the game's own.
 - The server tells the others in the same arcade the score (`rsg-arcade:client:axe`). It gives no prize, as before.
 - Not tested in game yet. To check: that the bar and the screen are drawn, and that the hammer rests in the right place.
+
+## 1.3.2: repair by aiming at the cabinet
+The repair option is now on the cabinet itself. Hold the target key and aim at any part of a broken cabinet, or at the car, motorcycle or gun on it, and choose "Repair the cabinet". It works from further away too: 3.5 metres, and 4.5 metres at the wide cabinets. Only the owner and the workers of the arcade can repair.
+
+- `addLocalEntity` of rsg-target on the cabinet and its parts. A box around it stays as a help for when the game does not say which object was hit.
+- `/arcade break` (staff) breaks a cabinet to test with; `/arcade doors` also prints the broken cabinets, how far they are and whether you may repair here.
+- Not tested in game yet.
 
 ## Support
 - https://buymeacoffee.com/rexshack

@@ -82,6 +82,9 @@ The icon on the map shows who owns the business: Videogeddon (Mia Jones). It cha
 ## 1.3.1: the Axe of Fury reacts
 When the hammer lands, the red bar on the Axe of Fury climbs to your score and drops again, the screen counts up to the score, and the machine sounds. A new best score or the full 1100 points makes the lights and the screen flash. The screen also shows the best score of the arcade, and the hammer rests on the machine when nobody uses it. Everybody in the same arcade sees it.
 
+## 1.3.2: repair by aiming at the cabinet
+The repair option is now on the cabinet itself. Hold the target key and aim at any part of a broken cabinet, or at the car, motorcycle or gun on it, and choose "Repair the cabinet". It works from further away too: 3.5 metres, and 4.5 metres at the wide cabinets. Only the owner and the workers of the arcade can repair.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

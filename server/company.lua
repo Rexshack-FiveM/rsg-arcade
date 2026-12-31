@@ -200,7 +200,7 @@ local function atBroken(src, slot)
     local at = W.inside[src]
     local a = at and W.all[at.key]
     if not a or not W.role(a, cid) or W.blocked(src) then return nil, 'err_access' end
-    if not math.tointeger(slot) or not Slots[slot] or not W.near(src, Slots[slot].at, Config.Reach + (Slots[slot].big and 3.5 or 2.0)) then return nil, 'err_far' end
+    if not math.tointeger(slot) or not Slots[slot] or not W.near(src, Slots[slot].at, Config.Reach + (Slots[slot].big and 5.0 or 3.0)) then return nil, 'err_far' end
     for _, c in ipairs(a.d.cabs) do if c.s == slot and c.b then return a, cid, c end end
     return nil, 'err_repaired'
 end

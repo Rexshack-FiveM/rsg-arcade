@@ -33,6 +33,7 @@ end
 function C.dict(name) return DoesAnimDictExist(name) and load(RequestAnimDict, HasAnimDictLoaded, name) end
 
 ---------------------------------------------------------------- spots: rsg-target, or a marker and the E key
+-- ents (a list, the main one first): the options are on these objects themselves, wherever they are aimed at; the zone then only helps when the game does not say what was hit.
 -- A spot: pos, radius (or size and heading for a box), dist, reach (for the E key, from pos; dist when missing), and options = { { name, label, args, icon, can, act }, ... }. can has to be quick: rsg-target asks it often.
 function C.useTarget() return Config.UseTarget and GetResourceState('rsg-target') == 'started' end
 
@@ -41,11 +42,18 @@ local function text(o) return L(o.label, table.unpack(o.args or {})) end
 local function addZone(name)
     local s = spots[name]
     if not s or zones[name] or not C.useTarget() then return end
-    local options = {}
-    for i, o in ipairs(s.options) do
-        options[i] = { name = 'arc_' .. name .. '_' .. o.name, label = text(o), icon = o.icon, distance = s.dist, canInteract = function() return free() and o.can() == true end,
-            onSelect = function() CreateThread(o.act) end }
+    local own = {}
+    for _, ent in ipairs(s.ents or {}) do own[ent] = true end
+    local function list(mark, can)
+        local options = {}
+        for i, o in ipairs(s.options) do
+            options[i] = { name = 'arc_' .. name .. '_' .. o.name, label = text(o), icon = o.icon, distance = s.dist, indicator = mark, canInteract = function(ent) return can(ent) and free() and o.can() == true end,
+                onSelect = function() CreateThread(o.act) end }
+        end
+        return options
     end
+    for i, ent in ipairs(s.ents or {}) do exports['rsg-target']:addLocalEntity(ent, list(i == 1, function() return true end)) end
+    local options = list(not next(own), function(ent) return not own[ent or 0] end)
     if s.size then
         zones[name] = exports['rsg-target']:addBoxZone({ coords = s.pos, size = s.size, rotation = s.heading, name = 'rsg-arcade:' .. name, options = options })
         return
@@ -53,7 +61,12 @@ local function addZone(name)
     zones[name] = exports['rsg-target']:addSphereZone({ coords = s.pos, radius = s.radius, name = 'rsg-arcade:' .. name, options = options })
 end
 local function removeZone(name)
-    if zones[name] and GetResourceState('rsg-target') == 'started' then exports['rsg-target']:removeZone(zones[name]) end
+    if zones[name] and GetResourceState('rsg-target') == 'started' then
+        exports['rsg-target']:removeZone(zones[name])
+        local names = {}
+        for i, o in ipairs(spots[name].options) do names[i] = 'arc_' .. name .. '_' .. o.name end
+        for _, ent in ipairs(spots[name].ents or {}) do exports['rsg-target']:removeLocalEntity(ent, names) end
+    end
     zones[name] = nil
 end
 function C.addSpot(name, spot) removeZone(name) spots[name] = spot addZone(name) end

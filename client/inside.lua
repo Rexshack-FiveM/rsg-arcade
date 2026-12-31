@@ -109,10 +109,10 @@ local function cabinet(kind, slot)
     takeAway(c) -- the player left meanwhile
 end
 
--- Where a cabinet is aimed at for a repair: all of it, whatever its size. The wide ones have a platform in front, so their screen is too far for the normal reach.
+-- Where a cabinet is aimed at for a repair: the cabinet itself with everything on it, whatever its size. The wide ones have a platform in front, so their screen is far away.
 local function bodyOf(obj, slot)
     local s = Slots[slot]
-    local dist = s.big and 3.5 or Config.Reach + 0.4
+    local dist = s.big and 4.5 or 3.5
     if not obj then return { pos = s.at.xyz + vector3(0.0, 0.0, 1.0), dist = dist, reach = dist } end
     local low, high = GetModelDimensions(GetEntityModel(obj))
     local mid, size = (low + high) / 2, high - low + vector3(0.3, 0.3, 0.3)
@@ -183,8 +183,9 @@ local function sync()
             if built and not cabs[slot] then
                 cabs[slot] = cabinet(kind, slot)
                 if not cabs[slot] then break end
-                local spot = bodyOf(cabs[slot].obj, slot)
-                C.addSpot('cab_' .. slot, { pos = spot.pos, radius = 0.7, size = spot.size, heading = Slots[slot].at.w, dist = spot.dist, reach = spot.reach, options = {
+                local spot, ents = bodyOf(cabs[slot].obj, slot), { cabs[slot].obj }
+                for _, obj in ipairs(cabs[slot].parts) do ents[#ents + 1] = obj end
+                C.addSpot('cab_' .. slot, { pos = spot.pos, radius = 0.7, size = spot.size, heading = Slots[slot].at.w, dist = spot.dist, reach = spot.reach, ents = ents, options = {
                     { name = 'repair', label = 'target_repair', icon = 'fa-solid fa-screwdriver-wrench', can = function() return C.inside and C.state.role ~= nil and broken(slot) end, act = function() repair(slot) end } } })
             end
         end
@@ -202,6 +203,15 @@ local function sync()
     end
     syncing = false
 end
+-- For staff (/arcade doors): what stands in the way of a repair.
+RegisterNetEvent('rsg-arcade:client:doors', function()
+    if not C.inside or not C.state then return end
+    print(('[rsg-arcade] repairs: you are %s here, busy: %s, rsg-target: %s'):format(C.state.role or 'nobody', C.busy and 'yes' or 'no', C.useTarget() and 'yes' or 'no'))
+    for _, c in ipairs(C.state.cabs) do
+        local obj = c.b and cabs[c.s] and cabs[c.s].obj
+        if c.b then print(('[rsg-arcade] broken: place %d, %s, %.1f m away, object %s'):format(c.s, c.k, #(GetEntityCoords(PlayerPedId()) - Slots[c.s].at.xyz), obj and DoesEntityExist(obj) and 'there' or 'MISSING')) end
+    end
+end)
 function C.toy(i) return toys[i] and toys[i].obj end
 function C.machine(what) return machines[what] end
 RegisterNetEvent('rsg-arcade:client:state', function(s)

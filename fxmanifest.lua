@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 name 'rsg-arcade'
 author 'RexShack'
-version '1.3.1'
+version '1.3.2'
 repository 'https://github.com/Rexshack-FiveM/rsg-arcade'
 description 'RSG arcades for FiveM for GTA V Enhanced: six player owned arcades with cabinets, visitors, staff and a safe, and four machines that players use: claw crane with plushies, strength test, love meter and fortune teller'
 shared_scripts { '@rsg-core/shared/locale.lua', '@rsg-core/shared/callback.lua', 'shared/config.lua', 'shared/places.lua' }
