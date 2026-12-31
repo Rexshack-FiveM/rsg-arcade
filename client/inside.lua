@@ -109,6 +109,16 @@ local function cabinet(kind, slot)
     takeAway(c) -- the player left meanwhile
 end
 
+-- Where a cabinet is aimed at for a repair: all of it, whatever its size. The wide ones have a platform in front, so their screen is too far for the normal reach.
+local function bodyOf(obj, slot)
+    local s = Slots[slot]
+    local dist = s.big and 3.5 or Config.Reach + 0.4
+    if not obj then return { pos = s.at.xyz + vector3(0.0, 0.0, 1.0), dist = dist, reach = dist } end
+    local low, high = GetModelDimensions(GetEntityModel(obj))
+    local mid, size = (low + high) / 2, high - low + vector3(0.3, 0.3, 0.3)
+    return { pos = OffsetFrom(s.at, mid), size = size, dist = dist, reach = math.max(size.x, size.y) / 2 + 1.3 }
+end
+
 -- The room has one look for everybody on this game, so it is changed when somebody comes in and put back when they leave.
 local function decorate(floor, mural)
     local id = GetInteriorAtCoords(Room.centre.x, Room.centre.y, Room.centre.z)
@@ -173,7 +183,8 @@ local function sync()
             if built and not cabs[slot] then
                 cabs[slot] = cabinet(kind, slot)
                 if not cabs[slot] then break end
-                C.addSpot('cab_' .. slot, { pos = Slots[slot].at.xyz + vector3(0.0, 0.0, 1.0), radius = 0.7, dist = Config.Reach, options = {
+                local spot = bodyOf(cabs[slot].obj, slot)
+                C.addSpot('cab_' .. slot, { pos = spot.pos, radius = 0.7, size = spot.size, heading = Slots[slot].at.w, dist = spot.dist, reach = spot.reach, options = {
                     { name = 'repair', label = 'target_repair', icon = 'fa-solid fa-screwdriver-wrench', can = function() return C.inside and C.state.role ~= nil and broken(slot) end, act = function() repair(slot) end } } })
             end
         end

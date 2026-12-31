@@ -73,6 +73,9 @@ The plushie sits 12 cm higher, with its middle between the hands.
 ## 1.2.3: the racing cabinets are complete
 The Race and Chase cabinets have their cars, trucks and motorcycles, and Badlands Revenge II has its two guns. The game has these as separate objects, and they were missing. Visitors now sit on the racing cabinets instead of standing behind them.
 
+## 1.2.4: repairing every cabinet
+The spot to repair a cabinet was a small ball in its middle, which could not be reached on the wide cabinets because of the platform in front. Now the whole cabinet can be aimed at, with its car, motorcycle or gun, from the front, the side or the platform.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

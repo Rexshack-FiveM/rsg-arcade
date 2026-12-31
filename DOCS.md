@@ -1,6 +1,6 @@
 # rsg-arcade: documentation
 
-Version 1.2.3. The doors, the room, the cabinet places and the machines come from the game's scripts (`am_mp_arcade.c`, `am_mp_arc_cab_manager.c` and the scripts of the machines). Prices and income are made for this framework, not the game's. The server decides about money, prizes, popularity and places; the client shows them.
+Version 1.2.4. The doors, the room, the cabinet places and the machines come from the game's scripts (`am_mp_arcade.c`, `am_mp_arc_cab_manager.c` and the scripts of the machines). Prices and income are made for this framework, not the game's. The server decides about money, prizes, popularity and places; the client shows them.
 
 ## Files
 | File | What it does |
@@ -110,6 +110,9 @@ The plushie sits 12 cm higher, with its middle between the hands.
 The Race and Chase cabinets have their cars, trucks and motorcycles, and Badlands Revenge II has its two guns. The game has these as separate objects, and they were missing. Visitors now sit on the racing cabinets instead of standing behind them.
 
 The models and places are the game's own (`CabinetParts` in `shared/places.lua`). To check in game: how the visitors sit.
+
+## 1.2.4: repairing every cabinet
+The spot to repair a cabinet was a small ball in its middle, which could not be reached on the wide cabinets because of the platform in front. Now the whole cabinet can be aimed at, with its car, motorcycle or gun, from the front, the side or the platform.
 
 ## Support
 - https://buymeacoffee.com/rexshack

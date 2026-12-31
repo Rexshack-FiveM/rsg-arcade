@@ -33,7 +33,7 @@ end
 function C.dict(name) return DoesAnimDictExist(name) and load(RequestAnimDict, HasAnimDictLoaded, name) end
 
 ---------------------------------------------------------------- spots: rsg-target, or a marker and the E key
--- A spot: pos, radius, dist, and options = { { name, label, args, icon, can, act }, ... }. can has to be quick: rsg-target asks it often.
+-- A spot: pos, radius (or size and heading for a box), dist, reach (for the E key, from pos; dist when missing), and options = { { name, label, args, icon, can, act }, ... }. can has to be quick: rsg-target asks it often.
 function C.useTarget() return Config.UseTarget and GetResourceState('rsg-target') == 'started' end
 
 local function free() return not C.busy and not C.moving end
@@ -45,6 +45,10 @@ local function addZone(name)
     for i, o in ipairs(s.options) do
         options[i] = { name = 'arc_' .. name .. '_' .. o.name, label = text(o), icon = o.icon, distance = s.dist, canInteract = function() return free() and o.can() == true end,
             onSelect = function() CreateThread(o.act) end }
+    end
+    if s.size then
+        zones[name] = exports['rsg-target']:addBoxZone({ coords = s.pos, size = s.size, rotation = s.heading, name = 'rsg-arcade:' .. name, options = options })
+        return
     end
     zones[name] = exports['rsg-target']:addSphereZone({ coords = s.pos, radius = s.radius, name = 'rsg-arcade:' .. name, options = options })
 end
@@ -73,7 +77,7 @@ CreateThread(function()
             local pos, best, gap = GetEntityCoords(PlayerPedId()), nil, nil
             for _, s in pairs(spots) do
                 local d = #(pos - s.pos)
-                if d < s.dist and (not gap or d < gap) then
+                if d < (s.reach or s.dist) and (not gap or d < gap) then
                     for _, o in ipairs(s.options) do if o.can() then best, gap = o, d break end end
                 end
             end
