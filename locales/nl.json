@@ -177,5 +177,6 @@
   "target_door_locked": "Op slot",
   "help_plush": "Druk op %s om de knuffel weg te stoppen.",
   "err_hands": "Je hebt je handen vrij nodig.",
-  "err_vehicle": "Niet in een voertuig."
+  "err_vehicle": "Niet in een voertuig.",
+  "help_plush_place": "Druk op %s om hem hier tentoon te stellen."
 }

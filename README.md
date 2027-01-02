@@ -85,6 +85,9 @@ When the hammer lands, the red bar on the Axe of Fury climbs to your score and d
 ## 1.3.2: repair by aiming at the cabinet
 The repair option is now on the cabinet itself. Hold the target key and aim at any part of a broken cabinet, or at the car, motorcycle or gun on it, and choose "Repair the cabinet". It works from further away too: 3.5 metres, and 4.5 metres at the wide cabinets. Only the owner and the workers of the arcade can repair.
 
+## 1.4.0: plushies on show at home
+While you hold a plushie in your own home (or one you have a key for), press G to put it on show there with rsg-gizmo: on a shelf, a table or the floor. It stays there until you pick it up. Needs rsg-housing 1.5.0 and rsg-gizmo; without them nothing changes. Key: `Config.Hold.place`, and its name `placeName`. Not tested in game yet.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

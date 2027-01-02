@@ -132,6 +132,9 @@ The repair option is now on the cabinet itself. Hold the target key and aim at a
 - `/arcade break` (staff) breaks a cabinet to test with; `/arcade doors` also prints the broken cabinets, how far they are and whether you may repair here.
 - Not tested in game yet.
 
+## 1.4.0: plushies on show at home
+While you hold a plushie in your own home (or one you have a key for), press G to put it on show there with rsg-gizmo: on a shelf, a table or the floor. It stays there until you pick it up. Needs rsg-housing 1.5.0 and rsg-gizmo; without them nothing changes. Key: `Config.Hold.place`, and its name `placeName`. Not tested in game yet.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

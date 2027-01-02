@@ -177,5 +177,6 @@
   "target_door_locked": "Zamknięte na klucz",
   "help_plush": "Naciśnij %s, aby schować pluszaka.",
   "err_hands": "Musisz mieć wolne ręce.",
-  "err_vehicle": "Nie w pojeździe."
+  "err_vehicle": "Nie w pojeździe.",
+  "help_plush_place": "Naciśnij %s, aby wystawić go tutaj."
 }

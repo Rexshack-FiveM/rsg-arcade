@@ -10,9 +10,16 @@ local function allowed(ped)
     return not (IsEntityDead(ped) or IsPedRagdoll(ped) or IsPedSwimming(ped) or IsPedFalling(ped) or IsPedCuffed(ped) or IsPedInAnyVehicle(ped, true) or C.busy
         or LocalPlayer.state.handsup == true or GetSelectedPedWeapon(ped) ~= joaat('WEAPON_UNARMED'))
 end
+-- In a home of their own (or with a key) the player can put the plushie on show. rsg-housing 1.5.0 does that, with rsg-gizmo.
+local function canPlace(name)
+    if GetResourceState('rsg-housing') ~= 'started' then return false end
+    local ok, yes = pcall(function() return exports['rsg-housing']:CanPlaceDecor(name) end)
+    return ok and yes == true
+end
 local function hold(name)
     if not C.dict(H.dict) then holding = nil TriggerServerEvent('rsg-arcade:server:putAway') return end
-    local again, missing, told = 0, nil, false
+    local again, missing, told = 0, nil, nil
+    local home, asked, place = false, 0, false -- place: G was pressed
     while holding == name do
         Wait(0)
         local ped, now = PlayerPedId(), GetGameTimer()
@@ -20,10 +27,12 @@ local function hold(name)
             if not allowed(ped) then break end
             if not IsNuiFocused() then
                 if IsControlJustPressed(0, H.key) or IsDisabledControlJustPressed(0, H.key) then break end
-                if not told then
-                    told = true
+                if now >= asked then home, asked = canPlace(name), now + 500 end
+                if home and (IsControlJustPressed(0, H.place) or IsDisabledControlJustPressed(0, H.place)) then place = true break end
+                if told ~= home then -- at the start, and again when they come home with it
+                    told = home
                     BeginTextCommandDisplayHelp('STRING')
-                    AddTextComponentSubstringPlayerName(L('help_plush', H.keyName))
+                    AddTextComponentSubstringPlayerName(L('help_plush', H.keyName) .. (home and '~n~' .. L('help_plush_place', H.placeName) or ''))
                     EndTextCommandDisplayHelp(0, false, true, 6000)
                 end
             end
@@ -47,6 +56,7 @@ local function hold(name)
     if not holding then
         StopAnimTask(PlayerPedId(), H.dict, H.clip, 3.0)
         RemoveAnimDict(H.dict)
+        if place then pcall(function() exports['rsg-housing']:PlaceDecor(name) end) end
     end
 end
 RegisterNetEvent('rsg-arcade:client:hold', function(name)

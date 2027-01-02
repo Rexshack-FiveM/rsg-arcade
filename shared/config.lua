@@ -74,6 +74,7 @@ Config.Plushies = {
 Config.Hold = {
     dict = 'impexp_int-0', clip = 'mp_m_waremech_01_dual-0', bone = 24817, pos = vector3(-0.08, 0.44, 0.0), rot = vector3(180.0, 90.0, 0.0),
     key = 194, keyName = '~INPUT_FRONTEND_RRIGHT~', -- Backspace, B on a controller: puts it away. Change keyName with it
+    place = 47, placeName = '~INPUT_DETONATE~',      -- G, in a home of rsg-housing: put the plushie on show there
     view = 40.0,                                    -- metres: players farther away do not see it
 }
 

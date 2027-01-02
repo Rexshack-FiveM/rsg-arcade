@@ -177,5 +177,6 @@
   "target_door_locked": "Trancada",
   "help_plush": "Pressione %s para guardar a pelúcia.",
   "err_hands": "Você precisa estar com as mãos livres.",
-  "err_vehicle": "Não dentro de um veículo."
+  "err_vehicle": "Não dentro de um veículo.",
+  "help_plush_place": "Pressione %s para expor aqui."
 }

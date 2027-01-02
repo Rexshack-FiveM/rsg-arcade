@@ -177,5 +177,6 @@
   "target_door_locked": "施錠中",
   "help_plush": "%sでぬいぐるみをしまう。",
   "err_hands": "両手を空けておく必要がある。",
-  "err_vehicle": "乗り物の中ではできない。"
+  "err_vehicle": "乗り物の中ではできない。",
+  "help_plush_place": "%sでここに飾る。"
 }

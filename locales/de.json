@@ -177,5 +177,6 @@
   "target_door_locked": "Abgeschlossen",
   "help_plush": "Drücke %s, um das Plüschtier wegzustecken.",
   "err_hands": "Du brauchst freie Hände.",
-  "err_vehicle": "Nicht in einem Fahrzeug."
+  "err_vehicle": "Nicht in einem Fahrzeug.",
+  "help_plush_place": "Drücke %s, um es hier auszustellen."
 }

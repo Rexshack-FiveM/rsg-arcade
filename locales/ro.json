@@ -177,5 +177,6 @@
   "target_door_locked": "Încuiată",
   "help_plush": "Apasă %s ca să pui plușul la loc.",
   "err_hands": "Ai nevoie de mâinile libere.",
-  "err_vehicle": "Nu într-un vehicul."
+  "err_vehicle": "Nu într-un vehicul.",
+  "help_plush_place": "Apasă %s ca să îl expui aici."
 }

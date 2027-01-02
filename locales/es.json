@@ -177,5 +177,6 @@
   "target_door_locked": "Cerrada con llave",
   "help_plush": "Pulsa %s para guardar el peluche.",
   "err_hands": "Necesitas las manos libres.",
-  "err_vehicle": "No dentro de un vehículo."
+  "err_vehicle": "No dentro de un vehículo.",
+  "help_plush_place": "Pulsa %s para exponerlo aquí."
 }

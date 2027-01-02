@@ -177,5 +177,6 @@
   "target_door_locked": "Fermée à clé",
   "help_plush": "Appuie sur %s pour ranger la peluche.",
   "err_hands": "Tu dois avoir les mains libres.",
-  "err_vehicle": "Pas dans un véhicule."
+  "err_vehicle": "Pas dans un véhicule.",
+  "help_plush_place": "Appuie sur %s pour l'exposer ici."
 }
